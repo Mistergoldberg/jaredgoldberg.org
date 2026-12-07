@@ -14,7 +14,7 @@
   --type-size-h2: clamp(1.95rem, 1.5rem + 1.95vw, 3.2rem);
   --type-size-h3: clamp(1.3rem, 1.1rem + 0.95vw, 1.95rem);
   --type-size-h4: clamp(1.05rem, 0.95rem + 0.4vw, 1.32rem);
-  --type-size-body: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+  --type-size-body: clamp(1.12rem, 1.02rem + 0.38vw, 1.38rem);
   --type-size-meta: clamp(0.68rem, 0.66rem + 0.14vw, 0.82rem);
   --type-size-caption: clamp(0.74rem, 0.71rem + 0.12vw, 0.86rem);
   --type-size-nav: clamp(0.74rem, 0.71rem + 0.14vw, 0.88rem);

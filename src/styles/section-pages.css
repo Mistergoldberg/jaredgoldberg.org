@@ -87,11 +87,6 @@
 .section-page__destinations h2 { margin-bottom: var(--space-6); }
 .article-section p + p { margin-top: var(--space-4); }
 
-.article-section > p:first-of-type {
-  font-size: clamp(1.12rem, 1.02rem + 0.38vw, 1.38rem);
-  line-height: 1.48;
-}
-
 .narcissus-gallery,
 .narcissus-figure {
   margin: var(--space-6) 0;
