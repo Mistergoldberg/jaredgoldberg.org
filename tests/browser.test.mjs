@@ -31,6 +31,8 @@ const contrastRatio=(left,right)=>{
 };
 const newContext=async(browser,options)=>{
   const context=await browser.newContext(options);
+  // Public HTTPS navigations include network latency absent from local preview.
+  if(publicSite) context.setDefaultNavigationTimeout(90000);
   await context.route(googleTagUrl,route=>route.fulfill({status:200,contentType:'application/javascript',body:''}));
   return context;
 };
@@ -56,7 +58,7 @@ const verifySeo=async(page,path)=>{
   assert.equal(graph.get(canonical+'#webpage').url,canonical);
 };
 
-test('four-route index, navigation, focus, motion and accessibility gates', {timeout:180000},async(t)=>{
+test('four-route index, navigation, focus, motion and accessibility gates', {timeout:publicSite?900000:180000},async(t)=>{
   const server=publicSite?null:await startServer({port:0});
   const base=publicSite?publicUrl:`http://127.0.0.1:${server.address().port}`;
   let browser;
