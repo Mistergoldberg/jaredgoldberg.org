@@ -101,6 +101,18 @@ test('four-route index, navigation, focus, motion and accessibility gates', {tim
         await image.evaluate(img => img.decode());
         assert.ok(await image.evaluate(img => img.naturalWidth === Number(img.getAttribute('width')) && img.naturalHeight === Number(img.getAttribute('height'))));
       }
+      // The native destination link must receive clicks over every card region.
+      for (const card of await page.locator('.index-entry').all()) {
+        for (const selector of ['img','h3','p']) {
+          const region=card.locator(selector).first();
+          await region.scrollIntoViewIfNeeded();
+          assert.equal(await region.evaluate(element=>{
+            const rect=element.getBoundingClientRect();
+            const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+            return hit?.closest('a')===element.closest('.index-entry').querySelector('a');
+          }),true,`Card ${selector} should activate its destination link`);
+        }
+      }
       await page.evaluate(() => scrollTo({top:0,behavior:'instant'}));
       const displayType=await page.locator('h1').evaluate(element=>{const style=getComputedStyle(element),lines=[...element.children].map(line=>line.getBoundingClientRect().toJSON());return {fontWeight:style.fontWeight,lineHeightRatio:parseFloat(style.lineHeight)/parseFloat(style.fontSize),trackingRatio:parseFloat(style.letterSpacing)/parseFloat(style.fontSize),overflow:element.scrollWidth>element.clientWidth,lines};});
       assert.equal(displayType.fontWeight,'900');assert.ok(Math.abs(displayType.lineHeightRatio-.9)<.001);assert.ok(Math.abs(displayType.trackingRatio+.03)<.001);assert.equal(displayType.overflow,false);assert.ok(displayType.lines.every(line=>line.width<=width));assert.ok(Math.abs(displayType.lines[1].top-displayType.lines[0].bottom)<1);

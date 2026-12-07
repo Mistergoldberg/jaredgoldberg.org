@@ -20,3 +20,5 @@ The contact sheet also reuses this repository’s `media-archives-and-memory.png
 TSA is awaiting a site name or URL from the user; no TSA source attribution is claimed.
 
 Desktop contact-sheet crops use square shared media frames. Mobile gives the lead artwork a wide frame and pairs the remaining images. Practice records retain the standard shared banner crops. This is an index-specific composition, not a change to the shared design primitives.
+
+Each practice card uses its existing native destination link across the complete card, including the image, heading, summary and padding. This keeps one keyboard tab stop per card, native open-in-new-tab behavior, and a visible focus outline around the full card.

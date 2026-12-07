@@ -149,3 +149,16 @@
   .index-grid { gap: var(--space-8); }
   .index-entry { padding-inline: var(--gutter-mobile); }
 }
+
+/* Extend each existing destination link across its whole practice card. */
+.index-entry { position: relative; }
+.index-entry__action .text-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.index-entry__action .text-link:focus-visible::after {
+  outline: var(--focus-outline-width) solid var(--color-focus);
+  outline-offset: var(--focus-outline-offset);
+  box-shadow: 0 0 0 var(--focus-separator-width) var(--color-focus-contrast);
+}
