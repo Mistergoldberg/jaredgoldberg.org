@@ -9,6 +9,10 @@ export const digest = data => createHash('sha256').update(data).digest('hex');
 export const styleLayers = ['tokens','fonts','base','typography','layout','navigation','components','responsive','homepage','section-pages','motion'];
 export const publicFiles = [
   'favicon.svg',
+  'images/index-photography.webp',
+  'images/index-duchamped.jpg',
+  'images/index-the-money-club.webp',
+  'images/index-picarty.jpg',
   'fonts/1Ptug8zYS_SKggPNyC0IT4ttDfA.woff2',
   'fonts/OFL.txt',
   'images/art-manufacture-value.png',

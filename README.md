@@ -51,7 +51,7 @@ Other supported environments should use the normally installed Playwright browse
   Media, Archives and Memory; Community Service; Systems and Institutions; and Art.
 - `src/navigation.js`: menu behavior; contains no navigation data.
 - `public/`: only allowlisted source assets. Robots and sitemap files are generated
-  for the selected build mode; unlisted files are never copied. No source-site images are transferred. The verified source-served Raleway
+  for the selected build mode; unlisted files are never copied. The index includes four locally copied media assets from JGCA and user-supplied JGOG images; see `docs/index-media-refresh.md` for provenance. The verified source-served Raleway
   webfont and its OFL license are self-hosted under `public/fonts/`. The favicon
   uses the supplied circular artwork while retaining the established
   `/favicon.svg` release and cache-policy contract.

@@ -29,24 +29,32 @@ export const homepage = {
   indexHeading: 'Four ways into the work',
   sections: [
     {
+      media: {src:'/images/index-picarty.jpg', alt:'Picarty Mashup: a composite photographic portrait in a gold frame against a colourful patterned background.', width:1920, height:1080},
+      caption: 'Picarty · Participatory media',
       title: 'Media, archives and memory',
       href: '/media-archives-and-memory/',
       summary: 'How does a photograph change when it becomes a sequence, a playable archive or material for another artist\'s self-portrait? Follow 640 × 480, Pixilation and Narcissus as Narcosis through Picarty.',
       action: 'Explore the image archives and participatory media',
     },
     {
+      media: {src:'/images/index-the-money-club.webp', alt:'Three young people gathered around a tablet in The Money Club’s project image.', width:1280, height:585},
+      caption: 'The Money Club · Learning through participation',
       title: 'Learning, work and agency',
       href: '/community-service/',
       summary: 'What must a system provide before a person can act? The Money Club tests an education method with young people. Capability Works proposes a way to rebuild jobs around actual capabilities.',
       action: 'Explore the education and employment projects',
     },
     {
+      media: {src:'/images/index-photography.webp', alt:'Two models with colourful swimming rings beside the sea.', width:1200, height:675},
+      caption: 'Commercial photography · The China years',
       title: 'Systems and institutions',
       href: '/systems-and-institutions/',
       summary: 'How do factories and retailers turn decisions into products, shelf space and media? Read an institutional account of the roles, measures and incentives behind Goldberg\'s work in China and Canadian retail.',
       action: 'Explore the systems and institutions',
     },
     {
+      media: {src:'/images/index-duchamped.jpg', alt:'A framed monochrome portrait overlaid with pink and turquoise drawings and repeated cartoon faces.', width:2500, height:1406},
+      caption: 'Duchamped · Art and the manufacture of value',
       title: 'Art and the manufacture of value',
       href: '/art/',
       summary: { parts: [

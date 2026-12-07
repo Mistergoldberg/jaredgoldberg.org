@@ -86,7 +86,7 @@ test('artifact contains only intended public files, verified checksums and local
   assert.match(html,/<section id="practice-index"/);
   assert.equal(html.match(/class="index-entry"/g)?.length,4);
   for(const route of ['media-archives-and-memory','community-service','systems-and-institutions','art']) assert.match(html,new RegExp(`href="/${route}/"`));
-  assert.doesNotMatch(html,/<main[\s\S]*?<img\b|Destination pending|Five areas of inquiry|Selected projects and initiatives/);
+  assert.doesNotMatch(html,/Destination pending|Five areas of inquiry|Selected projects and initiatives/);
   const sectionFiles=['media-archives-and-memory','community-service','systems-and-institutions','art'];
   const sectionImages=[
     ['media-archives-and-memory.png','A six-frame collage of a person holding a Pretec DC530 camera, the camera alone, and overexposed light.',1920,1080],
@@ -164,6 +164,10 @@ test('artifact contains only intended public files, verified checksums and local
     'fonts/1Ptug8zYS_SKggPNyC0IT4ttDfA.woff2',
     'fonts/OFL.txt',
     'images/art-manufacture-value.png',
+    'images/index-duchamped.jpg',
+    'images/index-photography.webp',
+    'images/index-picarty.jpg',
+    'images/index-the-money-club.webp',
     'images/learning-work-agency.png',
     'images/media-archives-and-memory.png',
     'images/narcissus-as-narcosis-ios-interface-1024.jpg',

@@ -77,7 +77,7 @@ export function renderFooter(site) {
 }
 
 function renderIndexEntry(section) {
-  return `<article class="index-entry">${renderHeading({level:3,text:section.title})}${renderRichParagraph(section.summary)}<div class="index-entry__action">${renderTextLink({ href: section.href, label: section.action })}</div></article>`;
+  return `<article class="index-entry"><figure class="index-entry__media">${renderMediaSlot({media:section.media})}<figcaption class="type-caption">${e(section.caption)}</figcaption></figure>${renderHeading({level:3,text:section.title})}${renderRichParagraph(section.summary)}<div class="index-entry__action">${renderTextLink({ href: section.href, label: section.action })}</div></article>`;
 }
 
 export function renderHomePage({ site, navigation, homepage, stylesheet, script, environment }) {
@@ -91,6 +91,11 @@ export function renderHomePage({ site, navigation, homepage, stylesheet, script,
     <div class="home-hero__introduction">${homepage.introduction.slice(0,1).map(paragraph => `<p>${e(paragraph)}</p>`).join('')}</div>
     <p class="home-hero__index-note type-caption">An institutional index of Jared's practice</p>
   </div></section>
+  <div class="home-contact-sheet layout-shell layout-shell--stage" aria-label="Images across the practice">
+    <figure>${renderMediaSlot({media:{...homepage.sections[3].media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Art / Duchamped</figcaption></figure>
+    <figure>${renderMediaSlot({media:{src:'/images/media-archives-and-memory.png',alt:'Six frames of a person, a Pretec camera and overexposed light.',width:1920,height:1080,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Archives / 640 × 480</figcaption></figure>
+    <figure>${renderMediaSlot({media:{...homepage.sections[1].media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Public projects / The Money Club</figcaption></figure>
+  </div>
   <section id="practice-index" class="home-index" aria-labelledby="practice-index-title"><div class="layout-shell layout-shell--stage">
     <header class="home-index__header">${renderHeading({level:2,id:'practice-index-title',text:homepage.indexHeading})}</header>
     <div class="index-grid">${homepage.sections.map(renderIndexEntry).join('')}</div>

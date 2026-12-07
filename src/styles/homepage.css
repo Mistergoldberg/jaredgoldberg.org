@@ -129,3 +129,23 @@
   .index-entry { min-height: 0; padding: var(--space-5) calc(var(--gutter-mobile) - var(--stroke-1)); }
   .index-entry h3 { font-size: var(--type-size-h3); }
 }
+
+/* Media refresh: a contact sheet leads into illustrated practice records. */
+.home-contact-sheet { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: var(--space-5); padding-bottom: var(--section-space); }
+.home-contact-sheet figure, .index-entry__media { margin: 0; min-width: 0; }
+.home-contact-sheet figure:nth-child(2) { padding-top: var(--space-8); }
+.home-contact-sheet figure:nth-child(3) { padding-top: var(--space-5); }
+.home-contact-sheet figcaption, .index-entry__media figcaption { padding-top: var(--space-3); color: var(--color-text-secondary); }
+.index-grid { border: 0; gap: var(--space-8) var(--space-6); }
+.index-entry { border: 0; padding: 0; background: transparent; grid-template-rows: auto auto 1fr auto; }
+.index-entry__media { padding-bottom: var(--space-4); }
+.index-entry h3 { max-width: 20ch; }
+.index-entry__action { padding-top: var(--space-3); border-top: var(--stroke-1) solid var(--color-border-subtle); }
+@media (max-width: 47.99rem) {
+  .home-contact-sheet { gap: var(--space-3); grid-template-columns: 1fr 1fr; }
+  .home-contact-sheet figure:first-child { grid-column: 1 / -1; }
+  .home-contact-sheet figure:nth-child(n) { padding-top: 0; }
+  .home-contact-sheet figure:first-child .media-frame { aspect-ratio: 16 / 9; }
+  .index-grid { gap: var(--space-8); }
+  .index-entry { padding-inline: var(--gutter-mobile); }
+}
