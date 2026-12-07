@@ -30,6 +30,7 @@ export const publicFiles = [
   'images/narcissus-as-narcosis-portrait-03-768.jpg',
   'images/narcissus-as-narcosis-portrait-04-480.jpg',
   'images/narcissus-as-narcosis-portrait-04-768.jpg',
+  'images/pretec.JPG',
   'images/systems-and-institutions.png',
 ];
 export const canonicalPaths = ['/', ...sectionPages.map(page => `/${page.slug}/`)];

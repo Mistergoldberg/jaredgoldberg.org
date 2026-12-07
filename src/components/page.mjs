@@ -93,7 +93,7 @@ export function renderHomePage({ site, navigation, homepage, stylesheet, script,
   </div></section>
   <div class="home-contact-sheet layout-shell layout-shell--stage" aria-label="Images across the practice">
     <figure>${renderMediaSlot({media:{...homepage.sections[3].media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Art / Duchamped</figcaption></figure>
-    <figure>${renderMediaSlot({media:{src:'/images/media-archives-and-memory.png',alt:'Six frames of a person, a Pretec camera and overexposed light.',width:1920,height:1080,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Archives / 640 × 480</figcaption></figure>
+    <figure>${renderMediaSlot({media:{src:'/images/pretec.JPG',alt:'Six Pretec DC530 digital cameras arranged in two rows.',width:640,height:480,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Archives / 640 × 480</figcaption></figure>
     <figure>${renderMediaSlot({media:{...homepage.sections[1].media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Public projects / The Money Club</figcaption></figure>
   </div>
   <section id="practice-index" class="home-index" aria-labelledby="practice-index-title"><div class="layout-shell layout-shell--stage">

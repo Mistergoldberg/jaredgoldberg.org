@@ -36,6 +36,7 @@ APPROVED_PUBLIC_IMAGES = {
     'images/narcissus-as-narcosis-portrait-03-768.jpg',
     'images/narcissus-as-narcosis-portrait-04-480.jpg',
     'images/narcissus-as-narcosis-portrait-04-768.jpg',
+    'images/pretec.JPG',
     'images/systems-and-institutions.png',
 }
 

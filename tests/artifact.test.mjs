@@ -182,6 +182,7 @@ test('artifact contains only intended public files, verified checksums and local
     'images/narcissus-as-narcosis-portrait-03-768.jpg',
     'images/narcissus-as-narcosis-portrait-04-480.jpg',
     'images/narcissus-as-narcosis-portrait-04-768.jpg',
+    'images/pretec.JPG',
     'images/systems-and-institutions.png',
   ]);
   assert.doesNotMatch(names.join('\n'),/above-the-fold-prototype|fixture|test-results/);
