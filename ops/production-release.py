@@ -19,6 +19,10 @@ PAGE_INDEXES = {
 }
 APPROVED_PUBLIC_IMAGES = {
     'images/art-manufacture-value.png',
+    'images/index-duchamped.jpg',
+    'images/index-photography.webp',
+    'images/index-picarty.jpg',
+    'images/index-the-money-club.webp',
     'images/learning-work-agency.png',
     'images/media-archives-and-memory.png',
     'images/narcissus-as-narcosis-ios-interface-1024.jpg',
