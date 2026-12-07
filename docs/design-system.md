@@ -43,6 +43,7 @@ Dark red has a 7.38:1 ratio on the page background, 8.15:1 on the raised surface
 
 - Use `h1` only for the page title. Its Black display treatment is reserved for the most prominent page title, not every oversized phrase.
 - Use `h2` for section names, `h3` for record/inquiry/writing titles and `h4` only for a nested subdivision.
+- All body paragraphs use `--type-size-body` (the former introductory size, `clamp(1.12rem, 1.02rem + 0.38vw, 1.38rem)`) and `--line-height-body` site-wide. Opening paragraphs use the same typography as subsequent paragraphs on desktop and mobile; do not add a separate lead-paragraph size. Explicit caption and UI roles retain their own type sizes.
 - Paragraphs cap at 66ch by default. Long-form introductions and prose may use `--container-reading-max` (44rem) through `.section-introduction`, `.prose` or `.layout-shell--reading`. The supporting-page article is the documented exception: its block width reaches the right edge of the stage media to complete the contents/article composition.
 - Headings balance lines and break long words only when necessary. Record titles and metadata may break anywhere as an overflow safeguard; content must not be truncated or line-clamped.
 - Every visible page or section heading uses `.heading-highlight`: white text on the black wordmark surface with content-width padding. Record titles retain their own documented project, inquiry or writing treatment. The element retains its semantic heading level; the highlight is a nested presentation span and may wrap naturally.

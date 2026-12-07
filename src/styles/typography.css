@@ -45,6 +45,8 @@ h4 {
 
 p {
   max-width: 66ch;
+  font-size: var(--type-size-body);
+  line-height: var(--line-height-body);
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
