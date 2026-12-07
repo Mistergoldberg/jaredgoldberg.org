@@ -53,7 +53,7 @@ export const homepage = {
       action: 'Explore the systems and institutions',
     },
     {
-      media: {src:'/images/index-duchamped.jpg', alt:'A framed monochrome portrait overlaid with pink and turquoise drawings and repeated cartoon faces.', width:2500, height:1406},
+      media: {src:'/images/index-duchamped.jpg', alt:'A poolside scene with an oversized inflatable gun, a standing woman and a swimmer splashing in the water.', width:2500, height:1406},
       caption: 'Duchamped · Art and the manufacture of value',
       title: 'Art and the manufacture of value',
       href: '/art/',

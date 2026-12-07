@@ -10,7 +10,7 @@ Images in `public/images/` are copied without modification. The Duchamped and Pi
 
 | Public file | Source / use |
 | --- | --- |
-| index-duchamped.jpg | `26-meta-munk-Hero-IMG_5298.jpg` — supplied artwork, 2500 × 1406 |
+| index-duchamped.jpg | `duchamped-2.jpg` — supplied poolside artwork, 2500 × 1406 |
 | index-the-money-club.webp | Existing project promotional image; not asserted to document actual participants |
 | index-photography.webp | Commercial photography from the China years; no specific client attribution |
 | index-picarty.jpg | `picarty-hero-26.jpg` — supplied Picarty Mashup hero, 1920 × 1080 |
