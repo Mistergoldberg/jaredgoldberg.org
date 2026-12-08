@@ -120,7 +120,7 @@
   .home-hero__index-note { grid-row: auto; }
   .home-hero__introduction { margin-top: 0; }
   .home-hero h1 { font-size: clamp(3.3rem, 15vw, 4.5rem); }
-  .home-hero__index-note { margin-top: var(--space-6); }
+  .home-hero__index-note { display: none; }
   .index-grid {
     width: 100vw;
     margin-left: calc(50% - 50vw);
@@ -142,10 +142,7 @@
 .index-entry h3 { max-width: 20ch; }
 .index-entry__action { padding-top: var(--space-3); border-top: var(--stroke-1) solid var(--color-border-subtle); }
 @media (max-width: 47.99rem) {
-  .home-contact-sheet { gap: var(--space-3); grid-template-columns: 1fr 1fr; }
-  .home-contact-sheet figure:first-child { grid-column: 1 / -1; }
-  .home-contact-sheet figure:nth-child(n) { padding-top: 0; }
-  .home-contact-sheet figure:first-child .media-frame { aspect-ratio: 16 / 9; }
+  .home-contact-sheet { display: none; }
   .index-grid { gap: var(--space-8); }
   .index-entry { padding-inline: var(--gutter-mobile); }
 }
