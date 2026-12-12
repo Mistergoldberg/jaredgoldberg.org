@@ -76,7 +76,7 @@ test('artifact contains only intended public files, verified checksums and local
   assert.match(html,/How does a photograph change when it becomes a sequence, a playable archive or material for another artist(?:'|&#39;)s self-portrait\? Follow 640 × 480, Pixilation and Narcissus as Narcosis through Picarty\./);
   assert.match(html,/What must a system provide before a person can act\? The Money Club tests an education method with young people\. Capability Works proposes a way to rebuild jobs around actual capabilities\./);
   assert.match(html,/How do factories and retailers turn decisions into products, shelf space and media\? Read an institutional account of the roles, measures and incentives behind Goldberg(?:'|&#39;)s work in China and Canadian retail\./);
-  assert.match(html,/What happens when an artist changes the frame around an object, a name or a price\? Enter Duchamped, the historical stage name Jared the Jew, and <em>The Pitch<\/em>\./);
+  assert.match(html,/What happens when an artist changes the frame around an object, an institution or a price\? Through The Subversive Artist and Duchamped, Goldberg examines how cultural significance is constructed, how economic value is manufactured and where the two become indistinguishable\./);
   assert.match(html,/Explore the image archives and participatory media/);
   assert.match(html,/Explore the education and employment projects/);
   assert.match(html,/Explore the systems and institutions/);

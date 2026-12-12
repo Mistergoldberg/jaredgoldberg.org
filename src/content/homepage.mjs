@@ -57,11 +57,7 @@ export const homepage = {
       caption: 'Duchamped · Art and the manufacture of value',
       title: 'Art and the manufacture of value',
       href: '/art/',
-      summary: { parts: [
-        'What happens when an artist changes the frame around an object, a name or a price? Enter Duchamped, the historical stage name Jared the Jew, and ',
-        { emphasis: 'The Pitch' },
-        '.',
-      ] },
+      summary: 'What happens when an artist changes the frame around an object, an institution or a price? Through The Subversive Artist and Duchamped, Goldberg examines how cultural significance is constructed, how economic value is manufactured and where the two become indistinguishable.',
       action: 'Explore the art practice',
     },
   ],
