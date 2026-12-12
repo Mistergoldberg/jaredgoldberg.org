@@ -17,6 +17,7 @@ PAGE_INDEXES = {
     'art/index.html',
 }
 APPROVED_PUBLIC_IMAGES = {
+    'images/26-DG-first-f.jpg',
     'images/art-manufacture-value.png',
     'images/index-duchamped.jpg',
     'images/index-photography.webp',

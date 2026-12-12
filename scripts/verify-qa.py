@@ -44,6 +44,7 @@ APPROVED_IDENTITY_URLS={
     *(PRODUCTION_ORIGIN+path+'#webpage' for path in CANONICAL_PATHS),
 }
 APPROVED_PUBLIC_IMAGES={
+    'images/26-DG-first-f.jpg',
     'images/art-manufacture-value.png',
     'images/learning-work-agency.png',
     'images/media-archives-and-memory.png',

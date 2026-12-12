@@ -15,7 +15,7 @@ export const publicFiles = [
   'images/index-picarty.jpg',
   'fonts/1Ptug8zYS_SKggPNyC0IT4ttDfA.woff2',
   'fonts/OFL.txt',
-  'images/art-manufacture-value.png',
+  'images/26-DG-first-f.jpg',
   'images/learning-work-agency.png',
   'images/media-archives-and-memory.png',
   'images/narcissus-as-narcosis-ios-interface-1024.jpg',
