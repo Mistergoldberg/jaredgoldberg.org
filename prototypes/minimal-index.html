@@ -52,7 +52,9 @@
     .index-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--ink); padding-bottom: 1.25rem; }
     h2 { font-size: 1.25rem; font-weight: 400; }
     .index-heading p { font-size: 1.125rem; color: var(--secondary); }
-    .entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 1.5rem; column-gap: 3rem; padding-block: 2rem; border-bottom: 1px solid var(--rule); }
+    .entry { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) 1.5rem; align-items: start; column-gap: 2rem; padding-block: 2rem; border-bottom: 1px solid var(--rule); }
+    .entry-photo { display: block; width: 96px; height: 96px; object-fit: cover; }
+    .entry-text { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 2rem; overflow-wrap: anywhere; }
     h3 { font-size: 1.875rem; font-weight: 400; line-height: 1.2; letter-spacing: -.025em; }
     .entry p { max-width: 44ch; font-size: 1.25rem; line-height: 1.5; color: var(--secondary); }
     .entry a::after { content: ''; position: absolute; inset: 0; }
@@ -69,9 +71,9 @@
     .footer a { display: inline-flex; align-items: center; min-height: 48px; }
     @media (max-width: 900px) {
       .page { width: calc(100% - 64px); }
-      .entry { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .75rem 2rem; }
-      .entry h3, .entry p { grid-column: 1; }
-      .entry .arrow { grid-column: 2; grid-row: 1; }
+      .entry { grid-template-columns: 80px minmax(0, 1fr) 1.5rem; gap: 1.5rem; }
+      .entry-photo { width: 80px; height: 80px; }
+      .entry-text { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
       .colophon { grid-template-columns: 1fr; gap: 1rem; }
       .hero { padding-block: 4rem; }
     }
@@ -85,10 +87,11 @@
       h1 { font-size: clamp(3.125rem, 10.5vw, 4rem); line-height: 1.08; letter-spacing: -.055em; }
       .introduction { margin-top: 1.5rem; font-size: 1.375rem; }
       .index-heading { align-items: start; flex-direction: column; gap: .25rem; }
-      .entry { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .75rem 1rem; padding-block: 1.75rem; }
+      .entry { grid-template-columns: 56px minmax(0, 1fr); gap: 1rem; padding-block: 1.75rem; }
+      .entry-photo { width: 56px; height: 56px; }
       .entry h3 { grid-column: 1; font-size: 1.75rem; }
       .entry p { grid-column: 1; font-size: 1.25rem; }
-      .arrow { grid-column: 2; grid-row: 1; }
+      .entry .arrow { display: none; }
       .colophon { grid-template-columns: 1fr; gap: 1rem; padding-block: 3rem; }
       .footer { align-items: start; flex-direction: column; gap: .25rem; }
     }
@@ -119,33 +122,51 @@
           <p>Six ways into the question.</p>
         </header>
         <article class="entry">
-          <h3><a href="/art/">Art and the manufacture of value</a></h3>
+          <img class="entry-photo" src="/images/index-duchamped.jpg" alt="A small metal can labelled Artist’s Shit, signed Piero Manzoni, on a white background." width="1920" height="1080" loading="lazy" decoding="async">
+          <div class="entry-text">
+            <h3><a href="/art/">Art and the manufacture of value</a></h3>
           <p>Through Duchamped and The Subversive Artist, Goldberg examines how cultural significance and economic value are made.</p>
+          </div>
           <span class="arrow" aria-hidden="true">↗</span>
         </article>
         <article class="entry">
-          <h3><a href="/640x480/">640 × 480</a></h3>
+          <img class="entry-photo" src="/images/media-archives-and-memory.png" alt="A six-frame collage of a person holding a Pretec DC530 camera, the camera alone, and overexposed light." width="1920" height="1080" loading="lazy" decoding="async">
+          <div class="entry-text">
+            <h3><a href="/640x480/">640 × 480</a></h3>
           <p>A second-hand digital camera. A decades-long experiment in how the technology of photography shapes memory.</p>
+          </div>
           <span class="arrow" aria-hidden="true">↗</span>
         </article>
         <article class="entry">
-          <h3><a href="/picarty/">Picarty</a></h3>
+          <img class="entry-photo" src="/images/index-picarty.jpg" alt="Picarty Mashup: a composite photographic portrait in a gold frame against a colourful patterned background." width="1920" height="1080" loading="lazy" decoding="async">
+          <div class="entry-text">
+            <h3><a href="/picarty/">Picarty</a></h3>
           <p>A self-portrait becomes an experiment in collective authorship. The participant, the artist and the software each have a hand in the image.</p>
+          </div>
           <span class="arrow" aria-hidden="true">↗</span>
         </article>
         <article class="entry">
-          <h3><a href="/community-service/">Learning, work and agency</a></h3>
+          <img class="entry-photo" src="/images/index-the-money-club.webp" alt="Three young people gathered around a tablet in The Money Club’s project image." width="1280" height="585" loading="lazy" decoding="async">
+          <div class="entry-text">
+            <h3><a href="/community-service/">Learning, work and agency</a></h3>
           <p>The Money Club tests learning through participation. Capability Works proposes rebuilding jobs around what people can do.</p>
+          </div>
           <span class="arrow" aria-hidden="true">↗</span>
         </article>
         <article class="entry">
-          <h3><a href="/systems-and-institutions/">Systems and institutions</a></h3>
+          <img class="entry-photo" src="/images/systems-and-institutions.png" alt="A compass surrounded by shipping, transit, energy and industrial infrastructure." width="1536" height="1024" loading="lazy" decoding="async">
+          <div class="entry-text">
+            <h3><a href="/systems-and-institutions/">Systems and institutions</a></h3>
           <p>Manufacturing in China. Retail in Canada. An account of the roles, measures and incentives that turn decisions into everyday life.</p>
+          </div>
           <span class="arrow" aria-hidden="true">↗</span>
         </article>
         <article class="entry">
-          <h3><a href="/insert-catchy-title-here/">Insert Catchy Title Here</a></h3>
+          <img class="entry-photo" src="/images/insert-catchy-title-here.jpg" alt="Still from Insert Catchy Title Here, Jared Goldberg&#39;s documentary filmed at a Chinese toy factory." width="1920" height="1080" loading="lazy" decoding="async">
+          <div class="entry-text">
+            <h3><a href="/insert-catchy-title-here/">Insert Catchy Title Here</a></h3>
           <p>An eight-part documentary from a Chinese toy factory, examining consumer culture and the contradictions of working within it.</p>
+          </div>
           <span class="arrow" aria-hidden="true">↗</span>
         </article>
       </section>
