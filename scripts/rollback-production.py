@@ -10,7 +10,7 @@ import tempfile
 import uuid
 
 ROOT=Path(__file__).resolve().parent.parent
-HOST='root@5.161.223.134';REMOTE='/var/www/jaredgoldberg.org'
+HOST='tsa-prod';REMOTE='/var/www/jaredgoldberg.org'
 SSH=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10',HOST]
 EXPECTED_REMOTE='https://github.com/Mistergoldberg/jaredgoldberg.org.git'
 NEW_ID=re.compile(r'\d{8}T\d{6}Z-[a-f0-9]{12}')
@@ -45,7 +45,7 @@ def main():
         for value in params:
             if not re.fullmatch(r'[A-Za-z0-9._/-]+',value): raise ValueError('Unsafe remote argument')
         command=[args.legacy_release,args.legacy_index_sha256,action,token,*params]
-        return run([*SSH,'python3 - '+' '.join(command)],input=code,capture_output=True,text=True).stdout.strip()
+        return run([*SSH,'sudo -n python3 - '+' '.join(command)],input=code,capture_output=True,text=True).stdout.strip()
     with tempfile.TemporaryDirectory(prefix='production-rollback-') as tmp:
         root=Path(tmp)
         def download(identifier):
@@ -55,7 +55,7 @@ def main():
         def public_check(identifier,directory=None):
             if identifier==args.legacy_release: verifier.verify_legacy(verifier.URL,args.legacy_index_sha256)
             else: verifier.verify_public(directory)
-        run([*SSH,'openssl x509 -in /etc/letsencrypt/live/jaredgoldberg.org/fullchain.pem -noout -checkhost jaredgoldberg.org && nginx -t'])
+        run([*SSH,'sudo -n openssl x509 -in /etc/letsencrypt/live/jaredgoldberg.org/fullchain.pem -noout -checkhost jaredgoldberg.org && sudo -n nginx -t'])
         remote('acquire')
         try:
             current=json.loads(remote('inspect'))['current']

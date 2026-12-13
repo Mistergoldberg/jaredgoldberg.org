@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 import uuid
 
 ROOT=Path(__file__).resolve().parent.parent
-HOST='root@5.161.223.134'
+HOST='tsa-prod'
 REMOTE='/var/www/jaredgoldberg.org'
 SSH=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10',HOST]
 EXPECTED_REMOTE='https://github.com/Mistergoldberg/jaredgoldberg.org.git'
@@ -133,14 +133,14 @@ def main():
     if not args.apply: return
 
     template_hash=hashlib.sha256((checkout/'ops/nginx/jaredgoldberg.org.conf').read_bytes()).hexdigest()
-    live=run([*SSH,"set -eu; openssl x509 -in /etc/letsencrypt/live/jaredgoldberg.org/fullchain.pem -noout -checkhost jaredgoldberg.org; nginx -t; sha256sum /etc/nginx/sites-available/jaredgoldberg.org | cut -d' ' -f1"],capture_output=True,text=True).stdout.strip().splitlines()[-1]
+    live=run([*SSH,"set -eu; sudo -n openssl x509 -in /etc/letsencrypt/live/jaredgoldberg.org/fullchain.pem -noout -checkhost jaredgoldberg.org; sudo -n nginx -t; sha256sum /etc/nginx/sites-available/jaredgoldberg.org | cut -d' ' -f1"],capture_output=True,text=True).stdout.strip().splitlines()[-1]
     if live!=template_hash: raise ValueError('Active production Nginx vhost does not match the reviewed template')
     code=(checkout/'ops/production-release.py').read_text();token=uuid.uuid4().hex
     def remote(action,*params):
         for value in params:
             if not re.fullmatch(r'[A-Za-z0-9._/-]+',value): raise ValueError('Unsafe remote argument')
         command=[args.legacy_release,args.legacy_index_sha256,action,token,*params]
-        return run([*SSH,'python3 - '+' '.join(command)],input=code,capture_output=True,text=True).stdout.strip()
+        return run([*SSH,'sudo -n python3 - '+' '.join(command)],input=code,capture_output=True,text=True).stdout.strip()
     def upload(directory,identifier):
         remote('prepare',identifier)
         archive_path=out/(identifier+'.tar')
@@ -150,7 +150,7 @@ def main():
         with tarfile.open(archive_path,'w') as tar:
             for name in sorted(allowed): tar.add(directory/name,arcname=name,recursive=False)
         with archive_path.open('rb') as payload:
-            run([*SSH,f'tar --no-same-owner -xf - -C {REMOTE}/releases/{identifier}'],stdin=payload)
+            run([*SSH,f'sudo -n tar --no-same-owner -xf - -C {REMOTE}/releases/{identifier}'],stdin=payload)
         remote('seal',identifier,manifest_hash)
     def download(identifier):
         remote('validate',identifier)

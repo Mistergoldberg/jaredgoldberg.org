@@ -1,6 +1,6 @@
 # JGOR homepage and shared project template
 
-December 13, 2026. Approved prototype promoted into the normal local QA build.
+December 13, 2026. Owner cleared QA and authorized production publication as **Version 12-13-2026**. See [release record](releases/version-12-13-2026.md).
 
 ## Authority and scope
 
