@@ -174,7 +174,11 @@ def main():
             else: verifier.verify_public(previous_dir)
         def verify_candidate():
             verifier.verify_public(out/'site')
-            run(['npm','run','test:public:production'],cwd=checkout,env=production_env)
+            try:
+                run(['npm','run','test:public:production'],cwd=checkout,env=production_env)
+            finally:
+                if (checkout/'test-results').exists():
+                    shutil.copytree(checkout/'test-results',out/'public-production',dirs_exist_ok=True)
         activate_with_rollback(remote,release,current,verify_candidate,verify_previous,provenance)
         record['status']='verified';record['previous']=current
         (out/'deployment.json').write_text(json.dumps(record,indent=2)+'\n')

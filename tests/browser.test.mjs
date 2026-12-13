@@ -25,7 +25,11 @@ test('approved homepage and shared project template: responsive, content, naviga
    assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('main').count(),1);
    if(!production)assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://jaredgoldberg.org'+path);
-   for(const img of await page.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
+   for(const img of await page.locator('img').all()){
+    await img.scrollIntoViewIfNeeded();
+    await page.waitForFunction(image=>image.complete&&image.naturalWidth>0,await img.elementHandle(),{timeout:15000});
+    await img.evaluate(e=>e.decode());
+   }
    const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,minFont:Math.min(...[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map(e=>parseFloat(getComputedStyle(e).fontSize))),font:getComputedStyle(document.body).fontFamily}));
    assert.equal(layout.overflow,false);assert.ok(layout.minFont>=18);assert.match(layout.font,/Raleway/);
    assert.deepEqual((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);
