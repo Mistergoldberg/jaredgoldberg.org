@@ -1,6 +1,6 @@
 # JGOR homepage and shared project template
 
-December 13, 2026. Owner cleared QA and authorized production publication as **Version 12-13-2026**. See [release record](releases/version-12-13-2026.md).
+December 13, 2026. **Version 12-13-2026 is deployed and verified.** Owner QA clearance and production authorization are recorded in the release record. See [release record](releases/version-12-13-2026.md).
 
 ## Authority and scope
 

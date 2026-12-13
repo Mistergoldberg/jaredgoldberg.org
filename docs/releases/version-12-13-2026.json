@@ -1,0 +1,27 @@
+{
+  "id": "20261213T234550Z-7fa09f06e0a4",
+  "gitSha": "7fa09f06e0a48f52aa9ca11b7ea2412e8601bc4d",
+  "environment": "production",
+  "status": "verified",
+  "manifestSha256": "efd42a9e34cafeb4ae3bfc69b38426b928420b61434da11935b5b760e0b3897c",
+  "expectedCurrentRelease": "20261213T192443Z-1ccb2b00d2a9",
+  "legacyRollbackRelease": "20260918213922",
+  "legacyIndexSha256": "24431c40c90228f6b910b038aaa1b57c6e352b80bba6d0c6723997a6e56a5275",
+  "sourceRef": "refs/heads/main",
+  "sourceRefSha": "7fa09f06e0a48f52aa9ca11b7ea2412e8601bc4d",
+  "expectedMainSha": "7fa09f06e0a48f52aa9ca11b7ea2412e8601bc4d",
+  "observedMainSha": "7fa09f06e0a48f52aa9ca11b7ea2412e8601bc4d",
+  "previous": "20261213T192443Z-1ccb2b00d2a9",
+  "version": "Version 12-13-2026",
+  "tag": "v12-13-2026",
+  "verifiedAt": "2026-12-13T23:51:18.231224+00:00",
+  "localChecks": {
+    "node": 44,
+    "operations": 28,
+    "productionArtifact": 2
+  },
+  "publicBrowserChecks": 36,
+  "publicArtifactVerification": "passed",
+  "recoverySnapshot": "2d7fe41379be099ce7bc85b68aeb6d70da00c5b098f0869c5ef465d6fd7fc5e6",
+  "evidence": "artifacts/production-20261213T234550Z-7fa09f06e0a4"
+}
