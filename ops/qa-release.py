@@ -15,6 +15,9 @@ PAGE_INDEXES = {
     'community-service/index.html',
     'systems-and-institutions/index.html',
     'art/index.html',
+    '640x480/index.html',
+    'picarty/index.html',
+    'insert-catchy-title-here/index.html',
 }
 APPROVED_PUBLIC_IMAGES = {
     'images/26-DG-first-f.jpg',
@@ -38,6 +41,7 @@ APPROVED_PUBLIC_IMAGES = {
     'images/narcissus-as-narcosis-portrait-04-480.jpg',
     'images/narcissus-as-narcosis-portrait-04-768.jpg',
     'images/pretec.jpg',
+  'images/insert-catchy-title-here.jpg',
     'images/systems-and-institutions.png',
 }
 

@@ -11,10 +11,12 @@ export const site = {
 };
 
 export const sectionRoutes = [
-  { key: 'media', label: 'Media, Archives and Memory', href: '/media-archives-and-memory/' },
   { key: 'community', label: 'Learning, Work and Agency', href: '/community-service/' },
   { key: 'systems', label: 'Systems and Institutions', href: '/systems-and-institutions/' },
   { key: 'art', label: 'Art', href: '/art/' },
+  { key: '640x480', label: '640 × 480', href: '/640x480/' },
+  { key: 'picarty', label: 'Picarty', href: '/picarty/' },
+  { key: 'insert-catchy-title-here', label: 'Insert Catchy Title Here', href: '/insert-catchy-title-here/' },
 ];
 
 export const navigation = [
@@ -26,16 +28,8 @@ export const homepage = {
   introduction: [
     'Jared Goldberg makes art, software, public projects and large work systems. The forms change. The main question does not: how do rules shape what people see, value and do?',
   ],
-  indexHeading: 'Four ways into the work',
+  indexHeading: 'Six ways into the work',
   sections: [
-    {
-      media: {src:'/images/index-picarty.jpg', alt:'Picarty Mashup: a composite photographic portrait in a gold frame against a colourful patterned background.', width:1920, height:1080},
-      caption: 'Picarty · Participatory media',
-      title: 'Media, archives and memory',
-      href: '/media-archives-and-memory/',
-      summary: 'How does a photograph change when it becomes a sequence, a playable archive or material for another artist\'s self-portrait? Follow 640 × 480, Pixilation and Narcissus as Narcosis through Picarty.',
-      action: 'Explore the image archives and participatory media',
-    },
     {
       media: {src:'/images/index-the-money-club.webp', alt:'Three young people gathered around a tablet in The Money Club’s project image.', width:1280, height:585},
       caption: 'The Money Club · Learning through participation',
@@ -45,8 +39,8 @@ export const homepage = {
       action: 'Explore the education and employment projects',
     },
     {
-      media: {src:'/images/index-photography.webp', alt:'Two models with colourful swimming rings beside the sea.', width:1200, height:675},
-      caption: 'Commercial photography · The China years',
+      media: {src:'/images/systems-and-institutions.png', alt:'A compass surrounded by shipping, transit, energy and industrial infrastructure.', width:1536, height:1024},
+      caption: 'Systems and institutions · Manufacturing and retail',
       title: 'Systems and institutions',
       href: '/systems-and-institutions/',
       summary: 'How do factories and retailers turn decisions into products, shelf space and media? Read an institutional account of the roles, measures and incentives behind Goldberg\'s work in China and Canadian retail.',
@@ -59,6 +53,45 @@ export const homepage = {
       href: '/art/',
       summary: 'What happens when an artist changes the frame around an object, an institution or a price? Through The Subversive Artist and Duchamped, Goldberg examines how cultural significance is constructed, how economic value is manufactured and where the two become indistinguishable.',
       action: 'Explore the art practice',
+    },
+    {
+      "media": {
+        "src": "/images/media-archives-and-memory.png",
+        "alt": "A six-frame collage of a person holding a Pretec DC530 camera, the camera alone, and overexposed light.",
+        "width": 1920,
+        "height": 1080
+      },
+      "caption": "Photography, Technology and Memory",
+      "title": "640 × 480",
+      "href": "/640x480/",
+      "summary": "What began in 2002 with a second-hand digital camera became a decades-long experiment in photography, movement and memory. Working within the constraints of early digital imaging, Goldberg examines how the technologies used to record our lives shape the way we remember them.",
+      "action": "Explore the project"
+    },
+    {
+      "media": {
+        "src": "/images/index-picarty.jpg",
+        "alt": "Picarty Mashup: a composite photographic portrait in a gold frame against a colourful patterned background.",
+        "width": 1920,
+        "height": 1080
+      },
+      "caption": "Participation, Identity and Authorship",
+      "title": "Picarty",
+      "href": "/picarty/",
+      "summary": "Originally released as the mobile application Mashup in 2012, Picarty transforms the familiar act of taking a self-portrait into an experiment in collective authorship. The work questions where artistic agency resides when the participant, the artist and the software each contribute to the image.",
+      "action": "Explore the project"
+    },
+    {
+      "media": {
+        "src": "/images/insert-catchy-title-here.jpg",
+        "alt": "Still from Insert Catchy Title Here, Jared Goldberg's documentary filmed at a Chinese toy factory.",
+        "width": 1920,
+        "height": 1080
+      },
+      "caption": "Consumer Culture, Production and Complicity",
+      "title": "Insert Catchy Title Here",
+      "href": "/insert-catchy-title-here/",
+      "summary": "An eight-part documentary filmed during Jared Goldberg's time at a Chinese toy factory. What begins as an investigation into industrial production becomes a personal examination of consumer culture, advertising and the contradictions of participating in the systems one seeks to understand.",
+      "action": "Explore the project"
     },
   ],
   about: {

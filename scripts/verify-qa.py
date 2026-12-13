@@ -15,6 +15,7 @@ MIME={'.html':['text/html'],'.css':['text/css'],'.js':['application/javascript',
       '.jpg':['image/jpeg'],'.jpeg':['image/jpeg'],'.webp':['image/webp'],
       '.json':['application/json'],'.txt':['text/plain'],'.xml':['application/xml','text/xml']}
 APPROVED_EXTERNAL_URLS={
+    'https://jaredgoldberg.ca/',
     'https://jaredgoldberg.ca/writing/the-future-of-work-is-a-design-problem/',
     'https://jaredgoldberg.ca/writing/dignity-is-a-systems-output/',
     'https://jaredgoldberg.ca/projects/the-money-club/',
@@ -26,18 +27,25 @@ APPROVED_EXTERNAL_URLS={
     'https://jaredgoldberg.ca/work/canadian-tire.html',
 }
 PRETTY_ROUTES={
-    '/media-archives-and-memory/':'media-archives-and-memory/index.html',
+    '/640x480/':'640x480/index.html',
+    '/picarty/':'picarty/index.html',
     '/community-service/':'community-service/index.html',
     '/systems-and-institutions/':'systems-and-institutions/index.html',
     '/art/':'art/index.html',
+    '/insert-catchy-title-here/':'insert-catchy-title-here/index.html',
 }
 CANONICAL_PATHS=['/',*PRETTY_ROUTES]
 CANONICAL_REDIRECTS={
+    '/media-archives-and-memory':'/640x480/',
+    '/media-archives-and-memory/':'/640x480/',
+    '/media-archives-and-memory/index.html':'/640x480/',
     '/index.html':'/',
     **{route.rstrip('/'):route for route in PRETTY_ROUTES},
     **{route+'index.html':route for route in PRETTY_ROUTES},
 }
 APPROVED_IDENTITY_URLS={
+    PRODUCTION_ORIGIN+'/insert-catchy-title-here/#work',
+    PRODUCTION_ORIGIN+'/images/insert-catchy-title-here.jpg',
     PRODUCTION_ORIGIN+'/#website',
     PRODUCTION_ORIGIN+'/#person',
     *(PRODUCTION_ORIGIN+path for path in CANONICAL_PATHS),
@@ -61,6 +69,7 @@ APPROVED_PUBLIC_IMAGES={
     'images/narcissus-as-narcosis-portrait-04-480.jpg',
     'images/narcissus-as-narcosis-portrait-04-768.jpg',
     'images/pretec.jpg',
+  'images/insert-catchy-title-here.jpg',
     'images/systems-and-institutions.png',
 }
 

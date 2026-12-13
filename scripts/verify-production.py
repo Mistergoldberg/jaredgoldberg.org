@@ -15,13 +15,18 @@ MIME={'.html':['text/html'],'.css':['text/css'],'.js':['application/javascript',
       '.jpg':['image/jpeg'],'.jpeg':['image/jpeg'],'.webp':['image/webp'],
       '.json':['application/json'],'.txt':['text/plain'],'.xml':['application/xml','text/xml']}
 PRETTY_ROUTES={
-    '/media-archives-and-memory/':'media-archives-and-memory/index.html',
+    '/640x480/':'640x480/index.html',
+    '/picarty/':'picarty/index.html',
     '/community-service/':'community-service/index.html',
     '/systems-and-institutions/':'systems-and-institutions/index.html',
     '/art/':'art/index.html',
+    '/insert-catchy-title-here/':'insert-catchy-title-here/index.html',
 }
 CANONICAL_PATHS=['/',*PRETTY_ROUTES]
 CANONICAL_REDIRECTS={
+    '/media-archives-and-memory':'/640x480/',
+    '/media-archives-and-memory/':'/640x480/',
+    '/media-archives-and-memory/index.html':'/640x480/',
     '/index.html':'/',
     **{route.rstrip('/'):route for route in PRETTY_ROUTES},
     **{route+'index.html':route for route in PRETTY_ROUTES},

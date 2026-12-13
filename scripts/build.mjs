@@ -31,6 +31,7 @@ export const publicFiles = [
   'images/narcissus-as-narcosis-portrait-04-480.jpg',
   'images/narcissus-as-narcosis-portrait-04-768.jpg',
   'images/pretec.jpg',
+  'images/insert-catchy-title-here.jpg',
   'images/systems-and-institutions.png',
 ];
 export const canonicalPaths = ['/', ...sectionPages.map(page => `/${page.slug}/`)];
@@ -76,6 +77,13 @@ export async function build() {
     await mkdir(resolve(root, file, '..'), {recursive: true});
     await writeFile(join(root, file), await readFile(join('public', file)));
   }
+  // Retired route: static preview fallback; Nginx provides the permanent redirect.
+  await mkdir(join(root, 'media-archives-and-memory'), {recursive: true});
+  await writeFile(join(root, 'media-archives-and-memory/index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${environment === 'qa' ? '<meta name="robots" content="noindex, nofollow">' : ''}
+<title>640 × 480</title><link rel="canonical" href="https://jaredgoldberg.org/640x480/">
+<meta http-equiv="refresh" content="0;url=/640x480/"></head><body><p><a href="/640x480/">Continue to 640 × 480</a></p></body></html>\n`);
   await writeFile(join(root, 'sitemap.xml'), sitemap(site.origin));
   await writeFile(join(root, 'robots.txt'), environment === 'qa'
     ? 'User-agent: *\nDisallow: /\n'

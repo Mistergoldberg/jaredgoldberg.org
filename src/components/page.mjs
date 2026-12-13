@@ -22,7 +22,7 @@ function canonicalUrl(site, path) {
   return `${site.origin}${path}`;
 }
 
-function identityData({ site, title, description, canonical }) {
+function identityData({ site, title, description, canonical, mainEntity }) {
   const websiteId = `${site.origin}/#website`;
   const personId = `${site.origin}/#person`;
   const data = {
@@ -50,18 +50,29 @@ function identityData({ site, title, description, canonical }) {
         description,
         isPartOf: {'@id': websiteId},
         about: {'@id': personId},
+        ...(mainEntity ? {inLanguage: 'en', mainEntity} : {}),
       },
     ],
   };
   return JSON.stringify(data).replaceAll('<', '\\u003c');
 }
 
-export function renderPageStart({ site, navigation, title, description, stylesheet, script, path, environment, bodyClass = '', includeSeo = true }) {
+export function renderPageStart({ site, navigation, title, description, stylesheet, script, path, environment, bodyClass = '', includeSeo = true, openGraph, mainEntity }) {
   if (!['qa','production'].includes(environment)) throw new Error('Invalid publication environment');
-  const robots = environment === 'qa' ? '\n<meta name="robots" content="noindex, nofollow">' : '';
+  const robots = environment === 'qa' ? '\n<meta name="robots" content="noindex, nofollow">' : openGraph ? '\n<meta name="robots" content="index, follow">' : '';
   const seo = includeSeo ? (() => {
     const canonical = canonicalUrl(site, path);
-    return `<link rel="canonical" href="${e(canonical)}"><script type="application/ld+json">${identityData({site,title,description,canonical})}</script>`;
+    const social = openGraph ? Object.entries({
+      'og:title': openGraph.title,
+      'og:description': openGraph.description,
+      'og:type': openGraph.type,
+      'og:url': canonical,
+      'og:image': `${site.origin}${openGraph.image.src}`,
+      'og:image:alt': openGraph.image.alt,
+      'og:image:width': openGraph.image.width,
+      'og:image:height': openGraph.image.height,
+    }).map(([property, content]) => `<meta property="${e(property)}" content="${e(content)}">`).join('') : '';
+    return `<link rel="canonical" href="${e(canonical)}">${social}<script type="application/ld+json">${identityData({site,title,description,canonical,mainEntity})}</script>`;
   })() : '';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -92,9 +103,9 @@ export function renderHomePage({ site, navigation, homepage, stylesheet, script,
     <p class="home-hero__index-note type-caption">An institutional index of Jared's practice</p>
   </div></section>
   <div class="home-contact-sheet layout-shell layout-shell--stage" aria-label="Images across the practice">
-    <figure>${renderMediaSlot({media:{...homepage.sections[3].media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Art / Duchamped</figcaption></figure>
-    <figure>${renderMediaSlot({media:{src:'/images/pretec.jpg',alt:'Six Pretec DC530 digital cameras arranged in two rows.',width:640,height:480,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Archives / 640 × 480</figcaption></figure>
-    <figure>${renderMediaSlot({media:{...homepage.sections[1].media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Public projects / The Money Club</figcaption></figure>
+    <figure>${renderMediaSlot({media:{...homepage.sections.find(section => section.href === '/art/').media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Art / Duchamped</figcaption></figure>
+    <figure>${renderMediaSlot({media:{...homepage.sections.find(section => section.href === '/640x480/').media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Archives / 640 × 480</figcaption></figure>
+    <figure>${renderMediaSlot({media:{...homepage.sections.find(section => section.href === '/community-service/').media,loading:'eager'},variant:'square'})}<figcaption class="type-caption">Public projects / The Money Club</figcaption></figure>
   </div>
   <section id="practice-index" class="home-index" aria-labelledby="practice-index-title"><div class="layout-shell layout-shell--stage">
     <header class="home-index__header">${renderHeading({level:2,id:'practice-index-title',text:homepage.indexHeading})}</header>
@@ -157,7 +168,7 @@ export function renderSectionPage({ site, navigation, sectionRoutes, page, style
   const description = page.description ?? page.sections[0].paragraphs.find(paragraph => typeof paragraph === 'string');
   const toc = page.sections.map(section => `<li><a href="#${section.id ?? slugify(section.title)}">${e(section.tocLabel ?? section.title)}</a></li>`).join('');
   const links = page.links.map(link => `<li>${renderTextLink(link)}</li>`).join('');
-  const start = renderPageStart({site,navigation,title:page.metaTitle ?? `${page.title} — ${site.name}`,description,stylesheet,script,path,environment,bodyClass:'section-page'});
+  const start = renderPageStart({site,navigation,title:page.metaTitle ?? `${page.title} — ${site.name}`,description,stylesheet,script,path,environment,bodyClass:'section-page',openGraph:page.openGraph,mainEntity:page.mainEntity});
   return `${start}
 <main id="main-content" tabindex="-1" data-page-background>
   <header class="section-page__hero"><div class="layout-shell layout-shell--stage">
