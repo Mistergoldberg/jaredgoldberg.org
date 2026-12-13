@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Jared Goldberg’s work in art, software and public projects examines the rules that shape what we see, value and do.">
+  <title>Jared Goldberg — Art, archives and systems</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf9f6;
+      --ink: #22211f;
+      --secondary: #56534d;
+      --red: #92291e;
+      --rule: #d3d0c9;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 1.25rem; line-height: 1.55; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--red); }
+    a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+    ::selection { background: var(--red); color: white; }
+    .page { width: min(1160px, calc(100% - 112px)); margin-inline: auto; }
+    .skip { position: absolute; top: 1rem; left: 1rem; padding: .75rem 1rem; background: var(--ink); color: white; transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-block: 2rem; border-bottom: 1px solid var(--ink); }
+    .name { font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -.045em; color: var(--red); }
+    .masthead nav { display: flex; gap: 2rem; font-size: 1.125rem; }
+    .masthead a { display: inline-flex; align-items: center; min-height: 48px; }
+    .masthead nav a { gap: .5rem; }
+    .hero { padding-block: 5rem 5.5rem; }
+    .discipline { color: var(--secondary); font-size: 1.125rem; margin-bottom: 2rem; }
+    h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.5rem, 7.5vw, 6.75rem); font-weight: 400; line-height: 1.04; letter-spacing: -.055em; max-width: 13ch; }
+    h1 em { font-weight: 400; }
+    .introduction { max-width: 37rem; margin-top: 2rem; font-size: 1.5rem; line-height: 1.5; letter-spacing: -.015em; }
+    #work { scroll-margin-top: 2rem; }
+    .index-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--ink); padding-bottom: 1.25rem; }
+    h2 { font-size: 1.25rem; font-weight: 400; }
+    .index-heading p { font-size: 1.125rem; color: var(--secondary); }
+    .entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 1.5rem; column-gap: 3rem; padding-block: 2rem; border-bottom: 1px solid var(--rule); }
+    h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.875rem; font-weight: 400; line-height: 1.2; letter-spacing: -.025em; }
+    .entry p { max-width: 44ch; font-size: 1.25rem; line-height: 1.5; color: var(--secondary); }
+    .entry a::after { content: ''; position: absolute; inset: 0; }
+    .entry a:focus-visible { outline: none; }
+    .entry:has(a:focus-visible) { outline: 2px solid var(--red); outline-offset: 6px; }
+    .entry:hover h3 { color: var(--red); }
+    .entry:hover h3 a { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+    .arrow { font-size: 1.5rem; line-height: 1.5; text-align: right; }
+    .colophon { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 1.5rem; gap: 3rem; padding-block: 4rem; }
+    .colophon h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.875rem; line-height: 1.2; letter-spacing: -.025em; }
+    .colophon p { color: var(--secondary); margin-bottom: 1.25rem; }
+    .colophon a { display: inline-flex; align-items: center; min-height: 48px; gap: 1rem; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    .footer { border-top: 1px solid var(--ink); padding-block: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.125rem; color: var(--secondary); }
+    .footer a { display: inline-flex; align-items: center; min-height: 48px; }
+    @media (max-width: 900px) {
+      .page { width: calc(100% - 64px); }
+      .entry { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .75rem 2rem; }
+      .entry h3, .entry p { grid-column: 1; }
+      .entry .arrow { grid-column: 2; grid-row: 1; }
+      .colophon { grid-template-columns: 1fr; gap: 1rem; }
+      .hero { padding-block: 4rem; }
+    }
+    @media (max-width: 620px) {
+      .page { width: calc(100% - 40px); }
+      .masthead { align-items: start; flex-direction: column; gap: .5rem; padding-block: 1rem; }
+      .masthead nav { gap: 1.75rem; }
+      .name { font-size: 1.625rem; }
+      .hero { padding-block: 3rem; }
+      .discipline { margin-bottom: 1.5rem; }
+      h1 { font-size: clamp(3.125rem, 10.5vw, 4rem); line-height: 1.08; letter-spacing: -.055em; }
+      .introduction { margin-top: 1.5rem; font-size: 1.375rem; }
+      .index-heading { align-items: start; flex-direction: column; gap: .25rem; }
+      .entry { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .75rem 1rem; padding-block: 1.75rem; }
+      .entry h3 { grid-column: 1; font-size: 1.75rem; }
+      .entry p { grid-column: 1; font-size: 1.25rem; }
+      .arrow { grid-column: 2; grid-row: 1; }
+      .colophon { grid-template-columns: 1fr; gap: 1rem; padding-block: 3rem; }
+      .footer { align-items: start; flex-direction: column; gap: .25rem; }
+    }
+    @media (forced-colors: active) {
+      .entry:has(a:focus-visible) { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="masthead">
+      <a class="name" href="#top">Jared Goldberg</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">The work</a>
+        <a href="https://jaredgoldberg.ca/writing/">The writing <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="headline">
+        <p class="discipline">Art, archives and systems.</p>
+        <h1 id="headline">Who decides<br>what has <em>value?</em></h1>
+        <p class="introduction">Jared Goldberg makes art, software and public projects. His work examines the rules that shape what we see, value and do.</p>
+      </section>
+      <section id="work" aria-labelledby="work-heading">
+        <header class="index-heading">
+          <h2 id="work-heading">The work</h2>
+          <p>Six ways into the question.</p>
+        </header>
+        <article class="entry">
+          <h3><a href="/art/">Art and the manufacture of value</a></h3>
+          <p>Through Duchamped and The Subversive Artist, Goldberg examines how cultural significance and economic value are made.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="entry">
+          <h3><a href="/640x480/">640 × 480</a></h3>
+          <p>A second-hand digital camera. A decades-long experiment in how the technology of photography shapes memory.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="entry">
+          <h3><a href="/picarty/">Picarty</a></h3>
+          <p>A self-portrait becomes an experiment in collective authorship. The participant, the artist and the software each have a hand in the image.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="entry">
+          <h3><a href="/community-service/">Learning, work and agency</a></h3>
+          <p>The Money Club tests learning through participation. Capability Works proposes rebuilding jobs around what people can do.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="entry">
+          <h3><a href="/systems-and-institutions/">Systems and institutions</a></h3>
+          <p>Manufacturing in China. Retail in Canada. An account of the roles, measures and incentives that turn decisions into everyday life.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="entry">
+          <h3><a href="/insert-catchy-title-here/">Insert Catchy Title Here</a></h3>
+          <p>An eight-part documentary from a Chinese toy factory, examining consumer culture and the contradictions of working within it.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </article>
+      </section>
+      <section class="colophon" aria-labelledby="context-heading">
+        <h2 id="context-heading">The work has context.</h2>
+        <div>
+          <p>This index connects the projects. The essays tell the stories behind them.</p>
+          <a href="https://jaredgoldberg.ca/writing/">Read the writing <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>© 2026 Jared Goldberg</p>
+      <p>Artist. Systems designer. Writer.</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
