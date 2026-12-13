@@ -51,7 +51,6 @@
     #work { scroll-margin-top: 2rem; }
     .index-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--ink); padding-bottom: 1.25rem; }
     h2 { font-size: 1.25rem; font-weight: 400; }
-    .index-heading p { font-size: 1.125rem; color: var(--secondary); }
     .entry { position: relative; display: grid; grid-template-columns: 184px minmax(0, 1fr) 1.5rem; align-items: start; column-gap: 2rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
     .entry-photo { display: block; width: 184px; height: 184px; object-fit: cover; }
     .entry-photo-frame { overflow: hidden; }
@@ -65,10 +64,29 @@
     .entry:hover h3 { color: var(--red); }
     .entry:hover h3 a { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
     .arrow { font-size: 1.5rem; line-height: 1.5; text-align: right; }
-    .colophon { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 1.5rem; gap: 3rem; padding-block: 4rem; }
-    .colophon h2 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -.025em; }
-    .colophon p { color: var(--secondary); margin-bottom: 1.25rem; }
-    .colophon a { display: inline-flex; align-items: center; min-height: 48px; gap: 1rem; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    .context { padding-block: 4rem; }
+    .context-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .context h2 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -.025em; }
+    .context-intro { margin-top: .75rem; font-size: 1.125rem; color: var(--secondary); }
+    .carousel-controls { display: flex; align-items: center; gap: .75rem; }
+    .carousel-controls[hidden] { display: none; }
+    .carousel-status { font-size: 1.125rem; min-width: 5.5rem; text-align: center; }
+    .carousel-button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: 1.5rem; cursor: pointer; }
+    .carousel-button:hover { border-color: var(--ink); }
+    .carousel-button[aria-disabled="true"] { color: var(--secondary); border-style: dashed; cursor: default; }
+    .carousel-button:focus-visible, .article-track:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .article-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.5rem) / 2); gap: 1.5rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; margin: 0; padding: .5rem 0 1.25rem; list-style: none; }
+    .article-card { position: relative; display: grid; grid-template-columns: 144px minmax(0, 1fr); align-content: start; align-items: start; gap: 1.5rem; padding-block: 1rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); scroll-snap-align: start; }
+    .article-photo { display: block; width: 144px; height: 144px; object-fit: cover; }
+    .article-copy { min-width: 0; overflow-wrap: anywhere; }
+    .article-card h3 { font-size: 1.5rem; line-height: 1.25; }
+    .article-card p { margin-top: 1rem; font-size: 1.25rem; line-height: 1.5; color: var(--secondary); }
+    .article-card a::after { content: ''; position: absolute; inset: 0; }
+    .article-card a:focus-visible { outline: none; }
+    .article-card:has(a:focus-visible) { outline: 2px solid var(--red); outline-offset: -2px; }
+    .article-card:hover h3 { color: var(--red); text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+    .article-onward { display: block; margin-top: 1rem; font-size: 1.125rem; }
+    .all-writing { display: inline-flex; align-items: center; gap: 1rem; min-height: 48px; margin-top: 1.25rem; font-size: 1.125rem; text-decoration: underline; text-underline-offset: .22em; }
     .footer { border-top: 1px solid var(--ink); padding-block: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.125rem; color: var(--secondary); }
     .footer a { display: inline-flex; align-items: center; min-height: 48px; }
     @media (max-width: 900px) {
@@ -76,7 +94,8 @@
       .entry { grid-template-columns: 144px minmax(0, 1fr) 1.5rem; gap: 1.5rem; }
       .entry-photo { width: 144px; height: 144px; }
       .entry-text { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-      .colophon { grid-template-columns: 1fr; gap: 1rem; }
+      .article-track { grid-auto-columns: 100%; }
+      .article-card { grid-template-columns: 144px minmax(0, 1fr); }
       .hero { padding-block: 4rem; }
     }
     @media (max-width: 620px) {
@@ -94,7 +113,9 @@
       .entry h3 { grid-column: 1; font-size: 1.75rem; }
       .entry p { grid-column: 1; font-size: 1.25rem; }
       .entry .arrow { display: none; }
-      .colophon { grid-template-columns: 1fr; gap: 1rem; padding-block: 3rem; }
+      .context { padding-block: 3rem; }
+      .article-card { grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; }
+      .article-photo { width: 96px; height: 96px; }
       .footer { align-items: start; flex-direction: column; gap: .25rem; }
     }
     @media (forced-colors: active) {
@@ -121,7 +142,6 @@
       <section id="work" aria-labelledby="work-heading">
         <header class="index-heading">
           <h2 id="work-heading">The work</h2>
-          <p>Six ways into the question.</p>
         </header>
         <article class="entry">
           <div class="entry-photo-frame">
@@ -174,12 +194,22 @@
           <span class="arrow" aria-hidden="true">↗</span>
         </article>
       </section>
-      <section class="colophon" aria-labelledby="context-heading">
-        <h2 id="context-heading">The work has context.</h2>
-        <div>
-          <p>This index connects the projects. The essays tell the stories behind them.</p>
-          <a href="https://jaredgoldberg.ca/writing/">Read the writing <span aria-hidden="true">↗</span></a>
+      <section id="context" class="context" aria-labelledby="context-heading" aria-roledescription="carousel">
+        <div class="context-header">
+          <div>
+            <h2 id="context-heading">The work has context.</h2>
+            <p class="context-intro">Articles from Jared Goldberg’s Field Guide.</p>
+          </div>
+          <div class="carousel-controls" hidden>
+            <button type="button" class="carousel-button" data-previous aria-label="Previous articles" aria-controls="article-track" aria-disabled="true">←</button>
+            <p class="carousel-status" aria-live="polite" aria-atomic="true"></p>
+            <button type="button" class="carousel-button" data-next aria-label="Next articles" aria-controls="article-track" aria-disabled="false">→</button>
+          </div>
         </div>
+        <ol id="article-track" class="article-track" tabindex="0" aria-label="Articles from jaredgoldberg.ca">
+{{ARTICLE_CARDS}}
+        </ol>
+        <a class="all-writing" href="https://jaredgoldberg.ca/writing/">Explore all writing <span aria-hidden="true">↗</span></a>
       </section>
     </main>
     <footer class="footer">
@@ -188,5 +218,6 @@
       <a href="#top">Back to top ↑</a>
     </footer>
   </div>
+  <script src="./article-carousel.js" defer></script>
 </body>
 </html>

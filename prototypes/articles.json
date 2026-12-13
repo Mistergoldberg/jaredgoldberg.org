@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "medium-is-the-message",
+    "title": "Why the Medium Is the Message",
+    "summary": "How media shape perception, behaviour and power before any individual message arrives.",
+    "href": "https://jaredgoldberg.ca/writing/medium-is-the-message/",
+    "image": "article-images/medium-is-the-message.webp",
+    "alt": "A blue compass surrounded by a radio, camera, microphone, telephone and television",
+    "width": 480,
+    "height": 320,
+    "sourceImage": "https://jaredgoldberg.ca/assets/field-guide/confirmed/medium-is-the-message-480.webp",
+    "sha256": "888fdc57cca43069eba72215f6ff24fed042c8319aee699f3ba0374c0d2b1b28"
+  },
+  {
+    "slug": "real-systems-incentives",
+    "title": "What Real Systems Taught Me About Incentives",
+    "summary": "Lessons from the places where media, merchandising, and operations have to work together under pressure.",
+    "href": "https://jaredgoldberg.ca/writing/real-systems-incentives/",
+    "image": "article-images/real-systems-incentives.webp",
+    "alt": "A compass connecting shipping, retail shelves and shopping data",
+    "width": 480,
+    "height": 320,
+    "sourceImage": "https://jaredgoldberg.ca/assets/field-guide/confirmed/real-systems-incentives-480.webp",
+    "sha256": "187413b37c6c24813c9b08578c5d2497a7b8dbc772d1535ac66fe787e28b80ab"
+  },
+  {
+    "slug": "if-luck-is-structural",
+    "title": "If Luck Is Structural, What Do We Teach Our Kids?",
+    "summary": "We can’t promise children a flat world. We can help them learn to read the systems they’ll live inside.",
+    "href": "https://jaredgoldberg.ca/writing/if-luck-is-structural/",
+    "image": "article-images/if-luck-is-structural.webp",
+    "alt": "A compass surrounded by a school, students, networks and public infrastructure",
+    "width": 480,
+    "height": 320,
+    "sourceImage": "https://jaredgoldberg.ca/assets/field-guide/confirmed/if-luck-is-structural-480.webp",
+    "sha256": "7ea008fd204f3d90efef2df7728d12fd786f86d0827bcbd3d2beec0bcb16ba38"
+  },
+  {
+    "slug": "the-future-of-work-is-a-design-problem",
+    "title": "The Future of Work Is a Design Problem",
+    "summary": "When capability is present but the conditions shut it down, it’s time to rethink how a job is built.",
+    "href": "https://jaredgoldberg.ca/writing/the-future-of-work-is-a-design-problem/",
+    "image": "article-images/the-future-of-work-is-a-design-problem.webp",
+    "alt": "A dark mechanical compass mounted upright on a pale background",
+    "width": 480,
+    "height": 270,
+    "sourceImage": "https://jaredgoldberg.ca/assets/field-guide/confirmed/the-future-of-work-is-a-design-problem-480.webp",
+    "sha256": "751873e391130e17ad7bbeb468d1a6423acd8febec495ad0282c169007fd7e7d"
+  }
+]
