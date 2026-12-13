@@ -1,3 +1,11 @@
+// Keep anchor offsets and sticky contents clear of the header at any text size.
+const masthead = document.querySelector('.masthead');
+if (masthead) {
+  const updateHeaderHeight = () => document.documentElement.style.setProperty('--header-height', `${masthead.getBoundingClientRect().height}px`);
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(masthead);
+}
+
 const track = document.querySelector('.article-track');
 const controls = document.querySelector('.carousel-controls');
 if (track && controls) {
