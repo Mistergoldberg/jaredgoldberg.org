@@ -5,7 +5,7 @@
   --secondary: #56534d;
   --red: #92291e;
   --rule: #d3d0c9;
-  --header-height: 7.0625rem;
+  --header-height: 5.5625rem;
   scroll-padding-top: var(--header-height);
   font-family: "Raleway", "Avenir Next", "Segoe UI", sans-serif;
   font-synthesis: none;
@@ -22,7 +22,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
 .page { width: min(1160px, calc(100% - 112px)); margin-inline: auto; }
 .skip { position: fixed; z-index: 30; top: 1rem; left: 1rem; padding: .75rem 1rem; background: var(--ink); color: white; transform: translateY(-200%); }
 .skip:focus { transform: none; }
-.masthead { position: sticky; top: 0; z-index: 20; background: var(--paper); display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-block: 2rem; border-bottom: 1px solid var(--ink); }
+.masthead { position: sticky; top: 0; z-index: 20; background: var(--paper); display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-block: 2rem .5rem; border-bottom: 1px solid var(--ink); }
 .name { font-size: 1.75rem; font-weight: 700; letter-spacing: -.045em; color: var(--red); }
 .masthead nav { display: flex; gap: 2rem; font-size: 1.125rem; }
 .masthead a { display: inline-flex; align-items: center; min-height: 48px; }
@@ -83,9 +83,9 @@ h3 { font-size: 1.875rem; font-weight: 400; line-height: 1.2; letter-spacing: -.
   .hero { padding-block: 4rem; }
 }
 @media (max-width: 620px) {
-  :root { --header-height: 8.5625rem; }
+  :root { --header-height: 8.0625rem; }
   .page { width: calc(100% - 40px); }
-  .masthead { align-items: start; flex-direction: column; gap: .5rem; padding-block: 1rem; }
+  .masthead { align-items: start; flex-direction: column; gap: .5rem; padding-block: 1rem .5rem; }
   .masthead nav { gap: 1.75rem; }
   .name { font-size: 1.625rem; }
   .hero { padding-block: 3rem; }
