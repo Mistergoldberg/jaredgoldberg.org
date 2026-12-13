@@ -21,3 +21,5 @@ Chromium validation passed at 1440, 1024, 768, 390 and 320px widths: minimum tex
 Owner-requested font update: the complete prototype now uses the existing self-hosted Raleway 4.026 variable font. Upright bold emphasis uses its genuine weight axis; synthetic italic is disabled. No new font files or remote requests.
 
 Owner-requested imagery: each project has its existing index image in a square left column, aligned with the top of the text. At the owner’s request, squares are enlarged to 184px on desktop, 144px on tablet and 96px on mobile. Vertical row padding is reduced to 16px so imagery fills more of each section. The same left alignment is maintained throughout; text sizes are unchanged. Existing image descriptions are retained.
+
+Duchamped thumbnail: owner-requested 20% tighter crop uses a centered 1.2× CSS zoom, clipped to the existing square. The source asset and the other five image crops are unchanged.
