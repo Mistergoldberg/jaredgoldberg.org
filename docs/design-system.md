@@ -1,5 +1,7 @@
 # JaredGoldberg.org design system
 
+> Historical design record. The owner-approved December 13, 2026 homepage and shared project skin supersede the presentation and route-inventory rules below. Current implementation guidance: [Homepage and shared project template](minimal-index.md).
+
 Status: **binding for implementation** as of 2026-09-25. This document governs the shared site shell and content primitives. The institutional index and its four supporting pages apply these rules; their page-specific decisions are recorded separately in `docs/homepage-design.md`. The route inventory and findings from the hardening pass are in `docs/design-system-review.md`.
 
 ## Decision status

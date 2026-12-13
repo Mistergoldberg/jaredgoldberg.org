@@ -16,6 +16,10 @@ MIME={'.html':['text/html'],'.css':['text/css'],'.js':['application/javascript',
       '.json':['application/json'],'.txt':['text/plain'],'.xml':['application/xml','text/xml']}
 APPROVED_EXTERNAL_URLS={
     'https://jaredgoldberg.ca/',
+    'https://jaredgoldberg.ca/writing/',
+    'https://jaredgoldberg.ca/writing/medium-is-the-message/',
+    'https://jaredgoldberg.ca/writing/real-systems-incentives/',
+    'https://jaredgoldberg.ca/writing/if-luck-is-structural/',
     'https://jaredgoldberg.ca/writing/the-future-of-work-is-a-design-problem/',
     'https://jaredgoldberg.ca/writing/dignity-is-a-systems-output/',
     'https://jaredgoldberg.ca/projects/the-money-club/',
@@ -53,6 +57,14 @@ APPROVED_IDENTITY_URLS={
 }
 APPROVED_PUBLIC_IMAGES={
     'images/26-DG-first-f.jpg',
+    'images/index-duchamped.jpg',
+    'images/index-photography.webp',
+    'images/index-picarty.jpg',
+    'images/index-the-money-club.webp',
+    'images/article-medium-is-the-message.webp',
+    'images/article-real-systems-incentives.webp',
+    'images/article-if-luck-is-structural.webp',
+    'images/article-the-future-of-work-is-a-design-problem.webp',
     'images/art-manufacture-value.png',
     'images/learning-work-agency.png',
     'images/media-archives-and-memory.png',

@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { files, digest, publicFiles, canonicalPaths } from '../scripts/build.mjs';
 import { startServer } from '../scripts/serve.mjs';
 
-const routes=['index.html','media-archives-and-memory/index.html','community-service/index.html','systems-and-institutions/index.html','art/index.html'];
+const routes=[...canonicalPaths.map(path=>path==='/'?'index.html':path.slice(1)+'index.html'),'media-archives-and-memory/index.html'];
 
 test('production artifact is indexable, identified and strictly allowlisted',async()=>{
   const names=await files('dist');
@@ -30,7 +30,8 @@ test('production artifact is indexable, identified and strictly allowlisted',asy
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]),canonicalPaths.map(path=>`https://jaredgoldberg.org${path}`));
   assert.doesNotMatch(sitemap,/<lastmod>/);
   for(const route of routes) assert.doesNotMatch(await readFile(`dist/${route}`,'utf8'),/noindex|nofollow/);
-  assert.doesNotMatch(names.join('\n'),/above-the-fold-prototype|fixture|test-results/);
+  assert.doesNotMatch(names.join('\n'),/prototype|fixture|test-results/);
+  for(const path of canonicalPaths){const html=await readFile('dist/'+(path==='/'?'index.html':path.slice(1)+'index.html'),'utf8');assert.match(html,/googletagmanager/);}
 });
 
 test('production preview does not add the QA robots header',async()=>{

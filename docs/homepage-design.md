@@ -1,5 +1,7 @@
 # Institutional index and supporting pages
 
+> Historical design record. The owner-approved December 13, 2026 homepage and shared project skin supersede the presentation and route-inventory rules below. Current implementation guidance: [Homepage and shared project template](minimal-index.md).
+
 Status: implemented candidate, 2026-09-24.
 
 ## Information architecture

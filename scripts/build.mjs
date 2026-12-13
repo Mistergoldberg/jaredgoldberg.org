@@ -6,9 +6,13 @@ import { renderHomePage, renderSectionPage } from '../src/components/page.mjs';
 import { site, navigation, homepage, sectionRoutes } from '../src/content/homepage.mjs';
 import { sectionPages } from '../src/content/section-pages.mjs';
 export const digest = data => createHash('sha256').update(data).digest('hex');
-export const styleLayers = ['tokens','fonts','base','typography','layout','navigation','components','responsive','homepage','section-pages','motion'];
+export const styleLayers = ['fonts', 'minimal', 'project-template'];
 export const publicFiles = [
   'favicon.svg',
+  'images/article-medium-is-the-message.webp',
+  'images/article-real-systems-incentives.webp',
+  'images/article-if-luck-is-structural.webp',
+  'images/article-the-future-of-work-is-a-design-problem.webp',
   'images/index-photography.webp',
   'images/index-duchamped.jpg',
   'images/index-the-money-club.webp',
@@ -62,9 +66,9 @@ export async function build() {
   await rm(root, {recursive: true, force: true});
   await mkdir(join(root, 'assets'), {recursive: true});
   const css = (await Promise.all(styleLayers.map(name => readFile(`src/styles/${name}.css`, 'utf8')))).join('\n');
-  const js = await readFile('src/navigation.js');
+  const js = await readFile('src/site.js');
   const stylesheet = `/assets/site.${digest(css).slice(0,16)}.css`;
-  const script = `/assets/navigation.${digest(js).slice(0,16)}.js`;
+  const script = `/assets/site.${digest(js).slice(0,16)}.js`;
   await writeFile(join(root, stylesheet), css);
   await writeFile(join(root, script), js);
   await writeFile(join(root, 'index.html'), renderHomePage({site,navigation,homepage,stylesheet,script,environment}));

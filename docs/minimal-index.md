@@ -1,34 +1,43 @@
-# JGOR minimal index prototype
+# JGOR homepage and shared project template
 
-December 13, 2026. Active local design review.
+December 13, 2026. Approved prototype promoted into the normal local QA build.
 
-The owner rejected the first design and explicitly asked to remove its files and start again with a minimal, smart, copy-led approach inspired by Ogilvy. The previous HTML, CSS, build adapter, project record and generated validation files were removed; its Git commit remains historical. Existing owner artwork and the production source remain untouched.
+## Authority and scope
 
-Authority: [/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md](/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md), the canonical workspace registry and DEV-WORKFLOW-01 procedure. The registered JGOR workspace and foreground NAS-guarded port 18082 are reused. No new runtime, database, media, fonts or dependencies.
+This project inherits [/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md](/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md), the canonical workspace registry and DEV-WORKFLOW-01 procedure. The existing registered workspace and NAS-guarded preview at http://127.0.0.1:18082/ are reused. Infrastructure policies remain in the canonical framework.
 
-Scope: HTML index prototype with embedded CSS and build-time article cards. A Raleway headline presents the central question, supported by a short introduction and six concise project descriptions. The proposed copy is adapted from the current index. Project destinations are retained; no new factual achievements are claimed. Supporting type is at least 18px, project summaries 20px, introduction 22–24px. Six local project thumbnails and four article cards with a small local carousel controller. No tracking or external asset requests.
+The owner requested the minimal prototype become the homepage and its skin extend to the project pages. This implementation covers the homepage and all six existing project routes. Production deployment, production writes and infrastructure changes are outside this step. Existing owner assets and unfinished unrelated work are preserved.
 
-Source: `prototypes/minimal-index.html`. Build: `node scripts/preview-minimal-index.mjs`. Review: http://127.0.0.1:18082/prototype/. Current composition remains at the QA root. The adapter refuses production mode and updates QA identity/checksums. Standard production builds exclude this prototype.
+Preflight: `/Users/jaredgoldberg/Development/nas-qa/tsa-runtime/evidence/workflow-preflight-jgor-20261213T225044670849Z.json`. Production was still `/var/www/jaredgoldberg.org/releases/20261213T192443Z-1ccb2b00d2a9`; the homepage and six project HTML hashes matched the inspected baseline. The unchanged project content module was also compared with the saved pre-change content snapshot.
 
-If the existing preview is stopped, start from the registered TSA repository with `python3 ops/nas-qa-01/portfolio.py start JGOR`; Ctrl-C stops its foreground guard. The preview stays running for owner review.
+## Active design
 
-Production remains `/var/www/jaredgoldberg.org/releases/20261213T192443Z-1ccb2b00d2a9`, with index SHA-256 `d5b57aed32c0b4781d552c3967500acab009229c23fe8ad03af771d5bdabb05b`. Read-only refreshed preflight: `/Users/jaredgoldberg/Development/nas-qa/tsa-runtime/evidence/workflow-preflight-jgor-20261213T222413251795Z.json`. This matches the earlier production/source reconciliation. The design branch contains the local prototype work beyond that release; fetched refs and unrelated owner files were preserved.
+The homepage retains the approved “Who decides what has value?” hero, six concise work rows and “The work has context” article carousel. The six square work images align with the text at the top and measure 184px on desktop, 144px on tablet and 96px on mobile. The Duchamped thumbnail retains its 1.2× crop. “Six ways into the question” remains removed.
 
-Validation evidence is under `test-results/minimal-index/`. Production promotion, supporting-page changes, physical Safari/VoiceOver review and final independent-recovery closeout are outside this active design-review step.
+Use self-hosted Raleway 4.026 throughout: normal 400, emphasis and interface weights 600–700. No synthetic italic. Paper is `#faf9f6`, ink `#22211f`, secondary text `#56534d`, accent `#92291e`, and rules `#d3d0c9`. The shared shell is 1160px. Supporting text and captions are at least 18px; long-form body text is 22px on desktop and 20px on mobile. Headings have no black highlight backgrounds. The masthead provides direct work and writing links.
 
-Chromium validation passed at 1440, 1024, 768, 390 and 320px widths: minimum text 18px, zero horizontal overflow, zero automated WCAG A/AA violations, console errors or external requests. All six destination routes return 200; full-row navigation, skip-link focus, visible keyboard focus and doubled default-font reflow passed.
+The shared project template uses a return link, large project title, existing banner, contents navigation, readable article column, existing galleries and captions, onward links, and six-project navigation. Contents navigation sticks on desktop and becomes an inline grid on smaller screens. Every existing section, rich-text paragraph, caption, image, anchor ID, project URL and onward destination is retained. Existing canonical, social and structured metadata is retained.
 
-Owner-requested font update: the complete prototype now uses the existing self-hosted Raleway 4.026 variable font. Upright bold emphasis uses its genuine weight axis; synthetic italic is disabled. No new font files or remote requests.
+The four article cards use image-left layouts, two visible cards on desktop and one on smaller screens. Native scrolling/swiping, previous/next controls, keyboard arrows/Home/End, position announcements and reduced-motion support are included. No autoplay. Cards remain linked and scrollable without JavaScript. In-page links move keyboard focus to their targets.
 
-Owner-requested imagery: each project has its existing index image in a square left column, aligned with the top of the text. At the owner’s request, squares are enlarged to 184px on desktop, 144px on tablet and 96px on mobile. Vertical row padding is reduced to 16px so imagery fills more of each section. The same left alignment is maintained throughout; text sizes are unchanged. Existing image descriptions are retained.
+Article titles, image associations and descriptions come from the registered jaredgoldberg.ca source and verified public pages. The medium essay summary is adapted from its public introduction. Four 480px image derivatives total 127,732 bytes; hashes were verified against production read-only. Provenance is in `src/content/articles.json`.
 
-Duchamped thumbnail: owner-requested 20% tighter crop uses a centered 1.2× CSS zoom, clipped to the existing square. The source asset and the other five image crops are unchanged.
+## Source and review
 
+- `src/components/page.mjs`: shared shell, homepage and project template.
+- `src/content/homepage.mjs`: approved hero, six work rows and route data.
+- `src/content/section-pages.mjs`: existing project content, unchanged.
+- `src/content/articles.json`: article cards and image provenance.
+- `src/styles/fonts.css`, `minimal.css`, `project-template.css`: active style layers.
+- `src/site.js`: carousel and in-page focus behavior.
+- `public/images/article-*.webp`: four explicit article images.
 
-The “Six ways into the question” line is removed. “The work has context” now contains a four-article carousel using the same square-image-left layout, with two cards visible on desktop and one on smaller screens. Previous/next buttons, a visible position announcement, native swiping/scrolling, keyboard arrows/Home/End, reduced-motion handling, direct article links and an “Explore all writing” link are provided. There is no autoplay; without JavaScript the linked cards remain horizontally scrollable.
+Build with `npm run build:qa`. Review the homepage at http://127.0.0.1:18082/ and a project at http://127.0.0.1:18082/art/. The former prototype source has moved into the standard renderer and assets; `/prototype/` is retired. `node scripts/preview-minimal-index.mjs` remains a compatibility command for the normal QA build. No new runtime, dependency or font is introduced. QA excludes analytics; production builds retain the existing Google tag. Exact local artifact allowlists include the four selected article images; no server configuration was installed.
 
-Articles are selected from jaredgoldberg.ca: Why the Medium Is the Message; What Real Systems Taught Me About Incentives; If Luck Is Structural, What Do We Teach Our Kids?; The Future of Work Is a Design Problem. Titles, approved image associations, image descriptions and three summaries come from its registered repository; the media essay summary is adapted from its public introduction. Canonical article URLs were checked through public browsing. Four 480px derivatives total 127,732 bytes. Their local SHA-256 hashes match the exact current production assets, verified read-only over the existing SSH connection after direct HTTP asset requests returned 403. Provenance and card data are in `prototypes/articles.json`. No JGCA files were modified.
+If the preview stops, use the existing foreground guard from the registered TSA repository: `python3 ops/nas-qa-01/portfolio.py start JGOR`.
 
-`prototypes/article-carousel.js` and the four explicitly selected image files are copied only by the local prototype build adapter. Production builds remain unaffected. Carousel acceptance evidence is recorded in `test-results/minimal-index/carousel-validation.json` alongside the general layout evidence.
+## Acceptance evidence
 
-Carousel and page verification passed at 1440, 1024, 768, 390 and 320px: previous/next boundaries, arrow/Home/End navigation, automatic scrolling to focused article links, image loading, no-JavaScript scrolling, zero automated accessibility violations, no page overflow or external asset requests, minimum text 18px, and doubled-font reflow. Mobile touch scrolling uses native browser overflow; physical-device review remains separate.
+`npm test` passes 44 Node checks and 28 Python operations checks. Chromium exercised the homepage and six projects at 1440, 768, 390 and 320px: all images decode, Raleway loads, minimum visible text is 18px, no horizontal overflow, and zero automated WCAG A/AA violations. Navigation, project content, galleries, captions, carousel boundaries and keyboard controls pass. All seven pages pass enlarged-text reflow and skip-navigation checks. The carousel also works without JavaScript.
+
+Both production artifact tests and `python3 scripts/verify-production.py --local dist` pass locally; the preview is restored to QA mode afterward. Production has not been deployed. Screenshots and browser results are under `test-results/skin/`. Physical Safari/VoiceOver review remains outside this Chromium validation.

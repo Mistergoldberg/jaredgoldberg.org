@@ -56,7 +56,9 @@ class ProductionReleaseTests(unittest.TestCase):
             self.store.validate(LEGACY,LEGACY,'0'*64)
 
     def test_index_refresh_media_can_be_sealed(self):
-        images=['index-duchamped.jpg','index-photography.webp','index-picarty.jpg','index-the-money-club.webp']
+        images=['index-duchamped.jpg','index-photography.webp','index-picarty.jpg','index-the-money-club.webp',
+                'article-if-luck-is-structural.webp','article-medium-is-the-message.webp',
+                'article-real-systems-incentives.webp','article-the-future-of-work-is-a-design-problem.webp']
         path,manifest_hash=self.candidate({'images/'+name:(ROOT/'public/images'/name).read_bytes() for name in images})
         self.store.seal(CANDIDATE,manifest_hash,LEGACY,LEGACY_HASH)
         self.assertEqual(self.store.validate(CANDIDATE,LEGACY,LEGACY_HASH)['gitSha'],SHA)

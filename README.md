@@ -1,6 +1,6 @@
 # jaredgoldberg.org
 
-Static institutional index and four supporting practice pages for
+Static institutional index and six supporting project pages for
 jaredgoldberg.org, built on the verified design system and deployable through
 separate, exact-SHA QA and production release workflows.
 
@@ -11,21 +11,16 @@ Node build renders components and fixture data, hashes CSS/JS, and emits only th
 public artifact. Playwright and axe are development dependencies. Node 22+ and
 Python 3.10+ are required for the full verification/deployment toolchain.
 
-```sh
-npm ci
-npx playwright install chromium
-npm run dev
-```
-
-Open `http://127.0.0.1:4173`. Development rebuilds when `src/` or `public/` changes;
-reload the browser after a change. Override the port with `PORT=4175` if needed.
+Read the canonical framework and resolve the registered workspace before development:
+`/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`.
+Reuse the permanent foreground preview guard from the registered TSA repository:
+`python3 ops/nas-qa-01/portfolio.py start JGOR`.
+Review `http://127.0.0.1:18082/`; serve only `dist/`.
 
 ```sh
-npm test                 # build + artifact/HTTP/browser/accessibility/release checks
-npm run build            # dist/ only; no deployment
-npm run test:production  # production robots/identity/allowlist checks
-npm run fixture:new-page # ignored design-system assembly exercise
-npm run preview          # serve the existing dist/ at 127.0.0.1:4173
+npm test                 # QA build + artifact/browser/accessibility/release checks
+npm run build:qa         # dist/ only; no deployment; refresh guarded local preview
+npm run test:production  # local production artifact checks; restore build:qa afterward
 npm run test:browser     # browser checks against the existing local build
 npm run test:public      # direct HTTPS browser checks of the public QA site
 ```
@@ -42,14 +37,13 @@ Other supported environments should use the normally installed Playwright browse
 
 ## Source organization
 
-- `src/styles/`: tokens, font policy, base, typography, layout, navigation,
-  components, responsive rules, homepage composition and reduced motion.
-- `src/components/`: HTML rendering and data-driven navigation components.
+- `src/styles/fonts.css`, `minimal.css`, `project-template.css`: active style layers.
+- `src/components/page.mjs`: shared shell, homepage and project template.
 - `src/fixtures/`: development-only integration exercises; never emitted to `dist/`.
-- `src/content/homepage.mjs`: approved four-route index copy and shared navigation.
-- `src/content/section-pages.mjs`: approved long-form copy and audited destinations for
-  Media, Archives and Memory; Community Service; Systems and Institutions; and Art.
-- `src/navigation.js`: menu behavior; contains no navigation data.
+- `src/content/homepage.mjs`: approved hero, six work rows and shared routes.
+- `src/content/section-pages.mjs`: existing project copy, galleries and destinations.
+- `src/content/articles.json`: four Field Guide article cards and image provenance.
+- `src/site.js`: carousel controls and in-page keyboard focus.
 - `public/`: only allowlisted source assets. Robots and sitemap files are generated
   for the selected build mode; unlisted files are never copied. The index includes four locally copied media assets from JGCA and user-supplied JGOG images; see `docs/index-media-refresh.md` for provenance. The verified source-served Raleway
   webfont and its OFL license are self-hosted under `public/fonts/`. The favicon
@@ -68,15 +62,16 @@ Change supporting-page copy and onward destinations in `src/content/section-page
 `src/components/page.mjs` defines the semantic index and long-form compositions;
 shared styles and navigation logic remain independent of content. General controls
 and headings remain semantic HTML.
-Binding design rules and content-pattern APIs are documented in
-[`docs/design-system.md`](docs/design-system.md); homepage-specific composition and
-route decisions are documented in [`docs/homepage-design.md`](docs/homepage-design.md).
+Current design rules and acceptance evidence are documented in
+[`docs/minimal-index.md`](docs/minimal-index.md). Older design documents remain
+historical records. The approved prototype is now the normal homepage; its former
+`/prototype/` route is retired.
 
 ## Fonts
 
 The exact Raleway 4.026 Latin WOFF2 observed in the source site's network requests
 is self-hosted with its SIL OFL license. Its verified variable weight axis covers
-100–900; the homepage uses 400/700/900 and the menu uses 200. No external font requests or system-installed
+100–900; the active skin uses 400 with 600–700 for emphasis and controls. No external font requests or system-installed
 Raleway files are required. See [font evidence](docs/font-evidence/README.md) for
 URLs, hashes, license, the older installed font discovered on this Mac, and visual
 comparison. The initial fallback policy is superseded by this correction.
@@ -90,7 +85,7 @@ certificate and virtual host are configured. Public deployment runs HTTP and
 browser verification inside the automatic rollback boundary.
 QA carries production-origin canonical and identity metadata for release
 verification, while its response headers, HTML robots directive and robots file
-remain independently noindex/disallow-all. Its sitemap lists only the five
+remain independently noindex/disallow-all. Its sitemap lists only the seven
 canonical production URLs and is not advertised by QA robots.
 The workflow accepts an exact clean commit only when it is the authoritative tip
 of a named pushed branch and still descends from the explicitly recorded
@@ -108,7 +103,7 @@ Serve `dist/` through the provided commands, not the repository root.
 
 ## Production release
 
-Production builds are explicitly indexable, expose a five-URL XML sitemap,
+Production builds are explicitly indexable, expose a seven-URL XML sitemap,
 advertise it in robots.txt, and carry their exact Git SHA,
 environment, build ID and artifact-manifest identity. The production workflow
 accepts only the exact clean remote `main` tip for `--apply`, uploads only

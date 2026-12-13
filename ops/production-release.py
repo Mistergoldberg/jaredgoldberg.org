@@ -22,6 +22,10 @@ PAGE_INDEXES = {
 }
 APPROVED_PUBLIC_IMAGES = {
     'images/26-DG-first-f.jpg',
+    'images/article-medium-is-the-message.webp',
+    'images/article-real-systems-incentives.webp',
+    'images/article-if-luck-is-structural.webp',
+    'images/article-the-future-of-work-is-a-design-problem.webp',
     'images/art-manufacture-value.png',
     'images/index-duchamped.jpg',
     'images/index-photography.webp',

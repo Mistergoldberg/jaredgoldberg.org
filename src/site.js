@@ -37,3 +37,11 @@ if (track && controls) {
   controls.hidden = false;
   update();
 }
+
+// Keep keyboard navigation at the selected section after an in-page link.
+window.addEventListener('hashchange', () => {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({preventScroll: true});
+});

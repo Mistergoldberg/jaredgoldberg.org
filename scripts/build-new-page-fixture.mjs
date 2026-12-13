@@ -9,7 +9,7 @@ export async function buildNewPageFixture(root = resolve('test-results/new-page-
   await mkdir(resolve(root,'fonts'),{recursive:true});
   const css=(await Promise.all(styleLayers.map(name=>readFile(`src/styles/${name}.css`,'utf8')))).join('\n');
   await writeFile(resolve(root,'assets/site.css'),css);
-  await copyFile('src/navigation.js',resolve(root,'assets/navigation.js'));
+  await copyFile('src/site.js',resolve(root,'assets/navigation.js'));
   await copyFile('public/favicon.svg',resolve(root,'favicon.svg'));
   await copyFile('public/fonts/1Ptug8zYS_SKggPNyC0IT4ttDfA.woff2',resolve(root,'fonts/1Ptug8zYS_SKggPNyC0IT4ttDfA.woff2'));
   await writeFile(resolve(root,'index.html'),renderNewPageFixture());
