@@ -93,14 +93,14 @@ h3 { font-size: 1.875rem; font-weight: 400; line-height: 1.2; letter-spacing: -.
   h1 { font-size: clamp(3.125rem, 10.5vw, 4rem); line-height: 1.08; letter-spacing: -.055em; }
   .introduction { margin-top: 1.5rem; font-size: 1.375rem; }
   .index-heading { align-items: start; flex-direction: column; gap: .25rem; }
-  .entry { grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; padding-block: 1rem; }
-  .entry-photo { width: 96px; height: 96px; }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 1rem 1.5rem; }
+  .entry-photo { width: 100%; height: auto; aspect-ratio: 1; }
   .entry h3 { grid-column: 1; font-size: 1.75rem; }
   .entry p { grid-column: 1; font-size: 1.25rem; }
   .entry .arrow { display: none; }
   .context { padding-block: 3rem; }
-  .article-card { grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; }
-  .article-photo { width: 96px; height: 96px; }
+  .article-card { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .article-photo { width: 100%; height: auto; aspect-ratio: 1; }
   .footer { align-items: start; flex-direction: column; gap: .25rem; }
 }
 @media (forced-colors: active) {

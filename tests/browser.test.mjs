@@ -44,8 +44,8 @@ test('approved homepage and shared project template: responsive, content, naviga
     if(width===1440)assert.equal(await page.locator('.project-toc nav').evaluate(e=>getComputedStyle(e).position),'sticky');
    }else{
     assert.equal(await page.locator('.entry').count(),6);assert.equal(await page.locator('.article-card').count(),4);
-    const frames=await page.locator('.entry').evaluateAll(entries=>entries.map(e=>{const r=(e.querySelector('.entry-photo-frame')??e.querySelector('img')).getBoundingClientRect(),text=e.querySelector('.entry-text').getBoundingClientRect();return {left:r.left,square:Math.abs(r.width-r.height)<1,top:Math.abs(r.top-text.top)<1};}));
-    assert.ok(frames.every(r=>r.square&&r.top&&Math.abs(r.left-frames[0].left)<1));
+    const frames=await page.locator('.entry').evaluateAll(entries=>entries.map(e=>{const r=(e.querySelector('.entry-photo-frame')??e.querySelector('img')).getBoundingClientRect(),text=e.querySelector('.entry-text').getBoundingClientRect();return {left:r.left,square:Math.abs(r.width-r.height)<1,top:Math.abs(r.top-text.top)<1,stacked:r.bottom<text.top&&Math.abs(r.width-text.width)<1};}));
+    assert.ok(frames.every(r=>r.square&&(width<=620?r.stacked:r.top)&&Math.abs(r.left-frames[0].left)<1));
     const track=page.locator('.article-track');await track.focus();await page.keyboard.press('Home');await page.waitForFunction(()=>document.querySelector('.article-track').scrollLeft<2);
     await page.getByRole('button',{name:'Next articles'}).click();await page.waitForFunction(()=>document.querySelector('.article-track').scrollLeft>50);
     await track.focus();await page.keyboard.press('End');await page.waitForFunction(()=>document.querySelector('[data-next]').getAttribute('aria-disabled')==='true');

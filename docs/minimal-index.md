@@ -12,13 +12,13 @@ Preflight: `/Users/jaredgoldberg/Development/nas-qa/tsa-runtime/evidence/workflo
 
 ## Active design
 
-The homepage retains the approved “Who decides what has value?” hero, six concise work rows and “The work has context” article carousel. The six square work images align with the text at the top and measure 184px on desktop, 144px on tablet and 96px on mobile. The Duchamped thumbnail retains its 1.2× crop. “Six ways into the question” remains removed.
+The homepage retains the approved “Who decides what has value?” hero, six concise work rows and “The work has context” article carousel. The six square work images align with the text at the top and measure 184px on desktop, 144px on tablet and full width above the text on mobile (up to 620px). The Duchamped thumbnail retains its 1.2× crop. “Six ways into the question” remains removed.
 
 Use self-hosted Raleway 4.026 throughout: normal 400, emphasis and interface weights 600–700. No synthetic italic. Paper is `#faf9f6`, ink `#22211f`, secondary text `#56534d`, accent `#92291e`, and rules `#d3d0c9`. The shared shell is 1160px. Supporting text and captions are at least 18px; long-form body text is 22px on desktop and 20px on mobile. Headings have no black highlight backgrounds. The masthead provides direct work and writing links.
 
 The shared project template uses a return link, large project title, existing banner, contents navigation, readable article column, existing galleries and captions, onward links, and six-project navigation. Contents navigation sticks on desktop and becomes an inline grid on smaller screens. Every existing section, rich-text paragraph, caption, image, anchor ID, project URL and onward destination is retained. Existing canonical, social and structured metadata is retained.
 
-The four article cards use image-left layouts, two visible cards on desktop and one on smaller screens. Native scrolling/swiping, previous/next controls, keyboard arrows/Home/End, position announcements and reduced-motion support are included. No autoplay. Cards remain linked and scrollable without JavaScript. In-page links move keyboard focus to their targets.
+The four article cards use image-left layouts on desktop and tablet, with full-width square images above the text on mobile. Two cards are visible on desktop and one on smaller screens. Native scrolling/swiping, previous/next controls, keyboard arrows/Home/End, position announcements and reduced-motion support are included. No autoplay. Cards remain linked and scrollable without JavaScript. In-page links move keyboard focus to their targets.
 
 Article titles, image associations and descriptions come from the registered jaredgoldberg.ca source and verified public pages. The medium essay summary is adapted from its public introduction. Four 480px image derivatives total 127,732 bytes; hashes were verified against production read-only. Provenance is in `src/content/articles.json`.
 
