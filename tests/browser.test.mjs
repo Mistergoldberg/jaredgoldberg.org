@@ -35,7 +35,7 @@ test('approved homepage and shared project template: responsive, content, naviga
     assert.equal(await page.locator('.project-related a').count(),6);
     assert.equal(await page.locator('.project-related a[aria-current=page]').getAttribute('href'),path);
     for(const [i,section] of pageData.sections.entries()){
-     const expected=(section.content??section.paragraphs).filter(b=>typeof b==='string'||b.parts).map(b=>typeof b==='string'?b:b.parts.map(p=>typeof p==='string'?p:p.emphasis).join('')).map(normalize);
+     const expected=(section.content??section.paragraphs).filter(b=>typeof b==='string'||b.parts).map(b=>typeof b==='string'?b:b.parts.map(p=>typeof p==='string'?p:(p.emphasis??p.strong??p.link?.label)).join('')).map(normalize);
      const actual=(await page.locator('.article-section').nth(i).locator(':scope > p').allTextContents()).map(normalize);assert.deepEqual(actual,expected);
     }
     assert.deepEqual(await page.locator('.project-destinations a').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),pageData.links.map(l=>l.href));

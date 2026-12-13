@@ -114,6 +114,11 @@ function renderRichParagraph(paragraph) {
   const body = paragraph.parts.map(part => {
     if (typeof part === 'string') return e(part);
     if (typeof part?.emphasis === 'string') return `<em>${e(part.emphasis)}</em>`;
+    if (typeof part?.strong === 'string') return `<strong>${e(part.strong)}</strong>`;
+    if (typeof part?.link?.label === 'string') {
+      if (new URL(part.link.href).protocol !== 'https:') throw new Error('Inline links must use HTTPS');
+      return `<a href="${e(part.link.href)}">${e(part.link.label)}</a>`;
+    }
     throw new Error('Unsupported rich-text part');
   }).join('');
   return `<p>${body}</p>`;
@@ -160,7 +165,7 @@ export function renderSectionPage({ site, navigation, sectionRoutes, page, style
   const start = renderPageStart({site,navigation,title:page.metaTitle ?? `${page.title} — ${site.name}`,description,stylesheet,script,path,environment,bodyClass:'project-page',openGraph:page.openGraph,mainEntity:page.mainEntity});
   return `${start}
 <main id="main-content" tabindex="-1">
-  <header class="project-hero"><a class="project-return" href="/#work">← All projects</a><h1>${e(page.h1 ?? page.title)}</h1></header>
+  <header class="project-hero"><a class="project-return" href="/#work">← All projects</a><h1>${e(page.h1 ?? page.title)}</h1>${page.subtitle ? `<p class="project-subtitle">${e(page.subtitle)}</p>` : ''}</header>
   <div class="project-media">${renderMediaSlot({media:page.media,placeholder:{label:'Image pending',decorative:true}})}</div>
   <div class="project-layout">
     <aside class="project-toc"><nav aria-labelledby="table-of-contents-title"><h2 id="table-of-contents-title">On this page</h2><ul>${toc}</ul></nav></aside>

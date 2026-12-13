@@ -510,7 +510,7 @@ export const sectionPages = [
     "slug": "insert-catchy-title-here",
     "title": "Insert Catchy Title Here",
     "metaTitle": "Insert Catchy Title Here — Documentary by Jared Goldberg",
-    "description": "An eight-part documentary by Jared Goldberg exploring Chinese toy manufacturing, consumer culture, advertising, industrial production and personal complicity.",
+    "description": "An eight-part documentary by Jared Goldberg following foreign colleagues in China’s toy industry through culture shock, friendship and everyday life abroad.",
     "media": {
       "src": "/images/insert-catchy-title-here.jpg",
       "alt": "Still from Insert Catchy Title Here, Jared Goldberg's documentary filmed at a Chinese toy factory.",
@@ -520,8 +520,8 @@ export const sectionPages = [
       "fetchPriority": "high"
     },
     "openGraph": {
-      "title": "Insert Catchy Title Here — The Other Side of Consumption",
-      "description": "What begins with a Chinese toy factory tour becomes an examination of consumer culture, global production and the filmmaker's participation in both.",
+      "title": "Insert Catchy Title Here — Same workplace. Different worlds.",
+      "description": "An eight-part documentary by Jared Goldberg following foreign colleagues in China’s toy industry through culture shock, friendship and everyday life abroad.",
       "type": "website",
       "image": {
         "src": "/images/insert-catchy-title-here.jpg",
@@ -535,7 +535,7 @@ export const sectionPages = [
       "@id": "https://jaredgoldberg.org/insert-catchy-title-here/#work",
       "name": "Insert Catchy Title Here",
       "alternateName": "ICTH",
-      "description": "An eight-part documentary series examining the relationships between industrial production, consumer culture, advertising and human experience.",
+      "description": "An eight-part documentary by Jared Goldberg following foreign colleagues in China’s toy industry through culture shock, friendship and everyday life abroad.",
       "creator": {
         "@type": "Person",
         "name": "Jared Goldberg",
@@ -547,78 +547,82 @@ export const sectionPages = [
         "Experimental Film"
       ],
       "about": [
+        "Cultural Exchange",
         "Consumer Culture",
-        "Industrial Production",
-        "Advertising",
-        "Global Commerce",
-        "Political Economy",
-        "Documentary Filmmaking"
+        "Life in China",
+        "International Commerce",
+        "Documentary Filmmaking",
+        "Computational Filmmaking"
       ],
       "inLanguage": "en"
     },
     "sections": [
       {
+        "title": "Same workplace. Different worlds.",
+        "paragraphs": [
+          "What happens when you move halfway around the world and discover how much of home you have brought with you?",
+          {
+            "parts": [
+              "Filmed during Jared Goldberg's time working in China's toy industry, ",
+              {
+                "emphasis": "Insert Catchy Title Here"
+              },
+              " is an eight-part documentary series following a group of foreign colleagues as they navigate life in a new country."
+            ]
+          },
+          "Some experience culture shock. Some are in search of romance. Others bring the warmth, hospitality and traditions of their homelands to their adopted home.",
+          "Each arrives with a different set of expectations. Each develops a different relationship with China. What they share is an affection for the country and the experiences they had living there.",
+          "Through humour, personal encounters and everyday observations, the documentary explores what happens when different cultures come together."
+        ]
+      },
+      {
+        "title": "Culture shock as a mirror",
+        "paragraphs": [
+          "Culture shock is often described as the experience of encountering unfamiliar customs, values and ways of life.",
+          "But it is equally a process of discovering one's own culture.",
+          "Living abroad brings into focus the conventions and assumptions that ordinarily go unnoticed. What once appeared universal begins to reveal itself as cultural. Familiar habits acquire new significance when viewed from another perspective.",
+          "The documentary captures this reflective process through the experiences of its characters.",
+          "China provides an environment in which established assumptions are reconsidered, new relationships are formed and different ways of experiencing the world become familiar.",
+          "The unfamiliar gradually becomes part of everyday life."
+        ]
+      },
+      {
         "title": "The other side of consumption",
         "paragraphs": [
-          {
-            "parts": [
-              {
-                "emphasis": "Documentary Film · Consumer Culture · Industrial Production · Political Economy"
-              }
-            ]
-          },
           "We know how to sell toys. But what do we know about the people who make them?",
-          {
-            "parts": [
-              "Filmed during Jared Goldberg's time at a toy factory in China, ",
-              {
-                "emphasis": "Insert Catchy Title Here"
-              },
-              " is an eight-part documentary series examining the relationships between production, consumption, advertising and human experience."
-            ]
-          },
-          "What begins with a factory tour develops into a more personal investigation of the economic and cultural systems that connect the people who make things with the people who buy them.",
-          "The documentary occupies an uncomfortable position. Its filmmaker is neither a detached observer nor an independent journalist. He is a participant in the commercial system he is documenting.",
-          "That contradiction becomes central to the work."
-        ]
-      },
-      {
-        "title": "The invisible architecture of consumption",
-        "paragraphs": [
-          "A consumer encounters a finished product. Behind it lies an elaborate system of labour, materials, logistics, commercial relationships and cultural expectations.",
-          "Advertising rarely depicts this system. Its function is to transform a manufactured object into something desirable.",
-          "A toy becomes an adventure. A brand becomes an identity. A purchase becomes an expression of affection.",
-          "The circumstances under which these objects are produced largely disappear from view.",
+          "The toy factory provides a shared environment in which people from different countries, professional backgrounds and cultural traditions come together.",
+          "A product encountered on a retail shelf is the culmination of an extensive network of human relationships, technical expertise, creative decisions and international collaboration.",
           {
             "parts": [
               {
                 "emphasis": "Insert Catchy Title Here"
               },
-              " moves in the opposite direction. It returns attention to the people, environments and relationships that precede the finished product."
+              " offers a personal glimpse into this world."
             ]
           },
-          "The factory becomes a point of entry into a much larger investigation of how consumer culture is constructed."
+          "Rather than approaching manufacturing exclusively through its economic dimensions, the documentary brings attention to the people, personalities and experiences behind the products.",
+          "International commerce becomes the setting for an equally interesting exchange of ideas, customs and perspectives."
         ]
       },
       {
-        "title": "The observer is implicated",
+        "title": "The observer is a participant",
         "paragraphs": [
-          "Documentary filmmaking often establishes a distinction between the person holding the camera and the world being recorded.",
-          "Here, that distinction is unstable.",
-          "Goldberg's professional involvement in commercial culture informs his access to the environments he documents. The same experience that allows him to recognize the contradictions of consumerism also implicates him in its operation.",
-          "The filmmaker is observing a system in which he participates.",
-          "The documentary consequently becomes more than an examination of industrial production. It becomes an examination of the difficulty of maintaining a critical position from within the structures being criticized.",
-          "Understanding a system does not necessarily place someone outside it."
+          "Goldberg occupies a dual position within the documentary: filmmaker and participant.",
+          "His professional involvement in the toy industry provides access to a world that is rarely encountered by the consumers of its products.",
+          "The camera records an environment of which he is already a part. His colleagues become characters, his workplace becomes a setting and everyday encounters become documentary material.",
+          "The resulting work is neither a comprehensive account of China nor an objective survey of its manufacturing industry.",
+          "It is a personal record of a particular group of people, living and working together at a particular moment in time.",
+          "The filmmaker's own cultural perspective is as much a part of the documentary as those of the people he films."
         ]
       },
       {
         "title": "Beyond the factory floor",
         "paragraphs": [
-          "China provides the geographical setting for the documentary, but the questions it raises extend beyond national borders.",
-          "The factory connects different economic realities. Decisions made in one country influence working conditions in another. Objects produced in one cultural environment acquire new meanings in another.",
-          "The distances between production and consumption are geographical, economic and psychological.",
-          "Through personal encounters, moments of humour and cultural dislocation, the series brings these otherwise abstract relationships into everyday experience.",
-          "Rather than attempting to explain China as a singular subject, the work examines the relationships that make contemporary consumer culture possible."
+          "Moving abroad for work inevitably becomes an experience that extends beyond work itself.",
+          "Friendships develop. Customs are exchanged. People discover new interests, form relationships and establish their own sense of belonging.",
+          "Through moments of humour, cultural discovery and personal reflection, the documentary captures the experience of building a life somewhere other than one's country of origin.",
+          "For its participants, China becomes considerably more than a professional destination.",
+          "It becomes home, and a chapter in their lives remembered with affection."
         ]
       },
       {
@@ -629,25 +633,25 @@ export const sectionPages = [
               {
                 "emphasis": "Insert Catchy Title Here"
               },
-              " borrows the language of commercial creative production."
+              " borrows its name from the language of advertising and commercial creative production."
             ]
           },
-          "The phrase resembles a placeholder in an unfinished advertising campaign: an instruction to package an idea in a form capable of attracting attention.",
-          "It introduces another contradiction.",
-          "A documentary concerned with the machinery of persuasion must itself compete for attention. It requires an audience, a narrative and a means of making its subject compelling.",
-          "The mechanisms through which consumer products become desirable are not entirely different from those through which cultural products become visible.",
-          "The title leaves this tension unresolved.",
-          "Even a critique of advertising must confront the problem of how to advertise itself."
+          "The phrase resembles a placeholder in an unfinished advertising campaign: an instruction to give an idea a name capable of attracting attention.",
+          "For a filmmaker whose professional background includes advertising and marketing, the title is deliberately self-referential.",
+          "A documentary, like a consumer product, must find an audience. It requires a name, a narrative and a means of communicating why someone should take an interest.",
+          "By retaining the placeholder as the finished title, Goldberg draws attention to this process while introducing an element of humour.",
+          "Even a documentary about the people behind consumer products needs a catchy title."
         ]
       },
       {
         "title": "The documentary as an archive",
         "paragraphs": [
-          "The eight original films preserve more than the events they depict. They also preserve a particular historical moment in the relationship between Chinese manufacturing, international commerce and the development of global consumer culture.",
-          "Their significance changes as the world around them changes.",
-          "What was once an immediate personal encounter becomes a historical record. Observations made within a particular commercial environment acquire new relevance as global supply chains, industrial policy and economic relationships evolve.",
-          "The documentary becomes both a creative work and an archive of lived experience.",
-          "Its value lies partly in the distance between the circumstances under which it was made and those under which it is subsequently viewed."
+          "The eight original films preserve a particular period in the lives of their participants and in the development of international commerce in China.",
+          "As time passes, their significance evolves.",
+          "Everyday encounters become historical records. Personal experiences acquire new meaning. Workplaces, relationships and cultural observations become part of a collective memory.",
+          "The documentary preserves not only what happened but something of what it felt like to be there.",
+          "Its value lies partly in the distance between the circumstances under which the footage was recorded and those under which it is subsequently viewed.",
+          "What began as a personal documentary becomes an archive of lived experience."
         ]
       },
       {
@@ -659,14 +663,20 @@ export const sectionPages = [
               {
                 "emphasis": "Insert Catchy Title Here"
               },
-              " extends the original documentary into an investigation of computational filmmaking."
+              " extends the original documentary into an exploration of computational filmmaking."
             ]
           },
           "Through an experimental AI-assisted editorial system, the existing films are being examined as collections of scenes, dialogue, characters and narrative relationships.",
-          "Rather than replacing the original documentary, this research explores how its constituent material might be reorganized into alternative cinematic experiences.",
-          "The source remains fixed. The arrangement becomes variable.",
-          "A different sequence can establish a different argument. A different opening can change the significance of an encounter. A previously peripheral moment can become central to another narrative.",
-          "This raises a fundamental question about documentary filmmaking: how much of the meaning resides in what was recorded, and how much resides in the order in which it is presented?",
+          "Rather than replacing the original documentary, the research explores how its constituent material might be reorganized to reveal alternative stories and perspectives.",
+          {
+            "parts": [
+              {
+                "strong": "The source remains fixed. The arrangement becomes variable."
+              }
+            ]
+          },
+          "A different opening can change the significance of an encounter. A supporting character can become the subject of another narrative. A seemingly incidental conversation can establish an entirely different storyline.",
+          "The experiment raises a fundamental question about documentary filmmaking: how much of a film's meaning resides in what was recorded, and how much resides in the order in which it is presented?",
           "The original films remain independent works. The computational experiment investigates the editorial possibilities contained within them."
         ]
       },
@@ -678,7 +688,7 @@ export const sectionPages = [
               {
                 "emphasis": "Insert Catchy Title Here"
               },
-              " connects Goldberg's professional experience in commerce with his artistic examination of the systems through which meaning and value are constructed."
+              " connects Goldberg's professional experience in international commerce with his artistic investigations into media, memory and the construction of meaning."
             ]
           },
           {
@@ -705,12 +715,37 @@ export const sectionPages = [
               {
                 "emphasis": "Insert Catchy Title Here"
               },
-              ", the documentary camera is directed toward the commercial systems within which the artist himself operates."
+              ", the documentary camera records an environment in which the artist himself participates. Its subsequent development explores how technology can change the way those recorded experiences are encountered and understood."
             ]
           },
-          "Across these works, the individual is neither entirely autonomous nor entirely passive. Each participates in structures that influence what can be seen, produced, understood and valued.",
-          "The system is not merely the context of the work.",
-          "It is its subject."
+          "Across these works, the apparatus, the participant and the method of presentation contribute to the meaning of the work.",
+          "What is recorded is only part of the story.",
+          "How we experience the record is another."
+        ]
+      },
+      {
+        "title": "Watch the trailer",
+        "paragraphs": [
+          {
+            "parts": [
+              {
+                "emphasis": "Insert Catchy Title Here"
+              },
+              " is currently being edited for release."
+            ]
+          },
+          {
+            "parts": [
+              "Watch the trailer and subscribe for updates at ",
+              {
+                "link": {
+                  "label": "insertcatchytitlehere.com",
+                  "href": "https://insertcatchytitlehere.com/"
+                }
+              },
+              "."
+            ]
+          }
         ]
       }
     ],
@@ -719,6 +754,7 @@ export const sectionPages = [
         "label": "Insert Catchy Title Here — Official documentary website",
         "href": "https://insertcatchytitlehere.com/"
       }
-    ]
+    ],
+    "subtitle": "Documentary Film · Cultural Exchange · Consumer Culture · Computational Filmmaking"
   },
 ];

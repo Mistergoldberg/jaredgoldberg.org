@@ -67,7 +67,7 @@ test('homepage and all six project pages retain content, destinations and SEO',a
       assert.ok(html.includes(e(section.title)));
       for(const block of section.content??section.paragraphs){
         if(typeof block==='string')assert.ok(html.includes(`<p>${e(block)}</p>`),`${page.slug}: lost paragraph`);
-        else if(block.parts)assert.ok(html.includes(`<p>${block.parts.map(p=>typeof p==='string'?e(p):`<em>${e(p.emphasis)}</em>`).join('')}</p>`));
+        else if(block.parts)assert.ok(html.includes(`<p>${block.parts.map(p=>typeof p==='string'?e(p):p.emphasis?`<em>${e(p.emphasis)}</em>`:p.strong?`<strong>${e(p.strong)}</strong>`:`<a href="${e(p.link.href)}">${e(p.link.label)}</a>`).join('')}</p>`));
         else {assert.ok(html.includes(e(block.caption)));for(const image of block.images??[block.image]){assert.ok(html.includes(`src="${image.src}"`));assert.ok(html.includes(`srcset="${e(image.srcset)}"`));}}
       }
     }
