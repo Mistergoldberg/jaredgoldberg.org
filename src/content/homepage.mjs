@@ -84,7 +84,8 @@ export const navigation = [
 
 export const homepage = {
   "introduction": [
-    "Jared Goldberg makes art, software and public projects. His work examines the rules that shape what we see, value and do."
+    "Jared Goldberg makes art, software and public projects.",
+    "His work examines the rules that shape what we see, value and do."
   ],
   "indexHeading": "The work",
   "sections": [

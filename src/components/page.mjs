@@ -100,8 +100,8 @@ function renderArticleCarousel() {
 }
 
 export function renderHomePage({ site, navigation, homepage, stylesheet, script, environment }) {
-  const start = renderPageStart({site,navigation,title:site.title,description:homepage.introduction[0],stylesheet,script,path:'/',environment,bodyClass:'home-page'});
-  return `${start}<main id="main-content" tabindex="-1"><section class="hero" aria-labelledby="headline"><p class="discipline">${e(homepage.hero.discipline)}</p><h1 id="headline">${e(homepage.hero.firstLine)}<br>${e(homepage.hero.secondLine)} <em>${e(homepage.hero.emphasis)}</em></h1><p class="introduction">${e(homepage.introduction[0])}</p></section><section id="work" aria-labelledby="work-heading"><header class="index-heading"><h2 id="work-heading">${e(homepage.indexHeading)}</h2></header>${homepage.sections.map(renderIndexEntry).join('')}</section>${renderArticleCarousel()}</main>${renderFooter(site)}`;
+  const start = renderPageStart({site,navigation,title:site.title,description:homepage.introduction.join(" "),stylesheet,script,path:'/',environment,bodyClass:'home-page'});
+  return `${start}<main id="main-content" tabindex="-1"><section class="hero" aria-labelledby="headline"><p class="discipline">${e(homepage.hero.discipline)}</p><h1 id="headline">${e(homepage.hero.firstLine)}<br>${e(homepage.hero.secondLine)} <em>${e(homepage.hero.emphasis)}</em></h1><p class="introduction">${homepage.introduction.map(e).join("<br>")}</p></section><section id="work" aria-labelledby="work-heading"><header class="index-heading"><h2 id="work-heading">${e(homepage.indexHeading)}</h2></header>${homepage.sections.map(renderIndexEntry).join('')}</section>${renderArticleCarousel()}</main>${renderFooter(site)}`;
 }
 
 function slugify(value) {
